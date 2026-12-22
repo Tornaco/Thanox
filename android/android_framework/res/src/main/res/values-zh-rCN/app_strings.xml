@@ -937,7 +937,7 @@
     <string name="title_multiple_patch_applied_error">应用了多个补丁</string>
     <string name="message_multiple_patch_applied_error">Thanox激活只需要采用一种补丁，而你同时采用了多个补丁: %s，这会导致一些额外的使用故障，请务必参阅使用指南</string>
 
-    <string name="nav_title_boost">加速</string>
+    <string name="nav_title_boost">应用</string>
     <string name="nav_title_secure">隐私</string>
     <string name="nav_title_settings">设置</string>
     <string name="nav_title_feedback">反馈</string>
@@ -1577,5 +1577,8 @@
     <string name="feature_summary_update_blocker">防止应用被意外更新</string>
     <string name="feature_title_update_blocker_enabled">已启用阻止更新</string>
     <string name="feature_title_update_blocker_disabled">已禁用阻止更新</string>
+
+    <string name="running_apps_count">正在运行 %1$d 个应用</string>
+    <string name="one_key_clear">一键清理</string>
 
 </resources>

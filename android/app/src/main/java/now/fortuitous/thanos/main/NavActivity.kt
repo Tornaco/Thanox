@@ -92,9 +92,7 @@ fun Activity.ThanoxXposed() {
         ShortcutInit(this@ThanoxXposed).initOnBootXposed()
     }
     LVLStateEffects()
-    val applyNewHome = AppPreference.isFeatureNoticeAccepted(this, "NEW_HOME")
-    XLog.w("applyNewHome: $applyNewHome")
-    if (applyNewHome) AllNewNavScreen() else NavScreen()
+    NavScreen()
 }
 
 @SuppressLint("UseKtx")

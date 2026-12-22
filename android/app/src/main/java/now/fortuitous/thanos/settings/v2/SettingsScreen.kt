@@ -520,15 +520,6 @@ private fun devSettings(
                 }
             ),
 
-            Preference.SwitchPreference(
-                icon = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_home_fill,
-                title = "Test New home screen",
-                value = state.newHome,
-                onCheckChanged = { enable ->
-                    AppPreference.setFeatureNoticeAccepted(context, "NEW_HOME", enable)
-                    vm.loadState()
-                }
-            ),
             Preference.TextPreference(
                 icon = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_save_fill,
                 title = stringResource(R.string.feedback_export_log),

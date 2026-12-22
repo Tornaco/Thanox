@@ -49,7 +49,6 @@ data class SettingsState(
     val showCurrentComponent: Boolean = false,
     val showTrafficStats: Boolean = false,
     val newOPS: Boolean = false,
-    val newHome: Boolean = false,
 )
 
 sealed interface BackupResult {
@@ -105,7 +104,6 @@ class SettingsViewModel @Inject constructor(@ApplicationContext context: Context
                 showCurrentComponent = thanos.activityStackSupervisor.isShowCurrentComponentViewEnabled,
                 showTrafficStats = thanos.activityManager.isNetStatTrackerEnabled,
                 newOPS = AppPreference.isFeatureNoticeAccepted(context, "NEW_OPS"),
-                newHome = AppPreference.isFeatureNoticeAccepted(context, "NEW_HOME"),
             )
         }
     }

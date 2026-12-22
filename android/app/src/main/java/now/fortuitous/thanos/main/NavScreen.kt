@@ -67,6 +67,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
@@ -221,6 +222,9 @@ fun NavScreen() {
                         onHeaderClick = {
                             viewModel.headerClick(activity)
                         },
+                        onClearClick = {
+                            PrebuiltFeatureLauncher(activity) {}.launch(PrebuiltFeatureIds.ID_ONE_KEY_CLEAR)
+                        },
                         createShortcut = {
                             PrebuiltFeatureShortcutActivity.ShortcutHelper.addShortcut(
                                 activity,
@@ -318,6 +322,7 @@ private fun NavContent(
     contentPadding: PaddingValues,
     state: NavState,
     onHeaderClick: () -> Unit,
+    onClearClick: () -> Unit,
     onFeatureItemClick: (FeatureItem) -> Unit,
     createShortcut: (FeatureItem) -> Unit,
 ) {
@@ -345,7 +350,8 @@ private fun NavContent(
                             .padding(horizontal = 16.dp)
                             .padding(top = 12.dp),
                         headerInfo = state.statusHeaderInfo,
-                        onHeaderClick = onHeaderClick
+                        onHeaderClick = onHeaderClick,
+                        onClearClick = onClearClick
                     )
                 }
                 else -> {
@@ -384,7 +390,13 @@ private fun FeatureGroup(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .padding(top = 16.dp),
+            .padding(top = 16.dp)
+            .shadow(
+                elevation = 3.dp,
+                shape = RoundedCornerShape(cardCornerSize),
+                ambientColor = Color(0x0D000000),
+                spotColor = Color(0x1F000000)
+            ),
         shape = RoundedCornerShape(cardCornerSize),
         colors = CardDefaults.cardColors(containerColor = LocalThanoxColorSchema.current.cardBgColor)
     ) {

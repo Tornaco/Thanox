@@ -928,7 +928,7 @@
     <string name="title_multiple_patch_applied_error">應用了多個補丁</string>
     <string name="message_multiple_patch_applied_error">Thanox啟動只需要採用一種補丁，而你同時採用了多個補丁: %s，這會導致一些額外的使用故障，請務必參閱使用指南</string>
 
-    <string name="nav_title_boost">加速</string>
+    <string name="nav_title_boost">應用</string>
     <string name="nav_title_secure">隱私</string>
     <string name="nav_title_settings">設定</string>
     <string name="nav_title_feedback">回饋</string>
@@ -1532,5 +1532,8 @@
     <string name="feature_summary_uninstall_blocker">防止應用程式被意外卸載或清除資料</string>
     <string name="feature_uninstall_blocker_enabled">已啟用阻止卸載</string>
     <string name="feature_uninstall_blocker_disabled">已停用阻止卸載</string>
+
+    <string name="running_apps_count">正在運行 %1$d 個應用</string>
+    <string name="one_key_clear">一鍵清理</string>
 
 </resources>

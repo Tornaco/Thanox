@@ -17,7 +17,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import github.tornaco.android.thanos.module.compose.common.infra.Pref
 import github.tornaco.android.thanos.module.compose.common.infra.WithStateImpl
-import github.tornaco.android.thanos.module.compose.common.theme.ThanoxMiuixTheme
 import github.tornaco.android.thanos.module.compose.common.theme.ThanoxTheme
 import github.tornaco.android.thanos.module.compose.common.theme.ThemeSettings
 import github.tornaco.android.thanos.module.compose.common.theme.ThemeSettings.DarkThemeConfig
@@ -91,16 +90,10 @@ object ThemeActivityVM {
 
 
 abstract class ComposeThemeActivity : ThemeActivity() {
-    /**
-     * 是否启用 miuix 主题。默认关闭，保持所有页面仍是 Material Expressive。
-     * 单个页面（如 NavActivity）可覆盖为 true 做 A/B 验证。
-     */
-    protected open val useMiuixTheme: Boolean = false
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        ThemeStateContainer(useMiuixTheme = useMiuixTheme) {
+        ThemeStateContainer {
             CompositionLocalProvider(LocalActivity provides this) {
                 Content()
             }
@@ -111,10 +104,7 @@ abstract class ComposeThemeActivity : ThemeActivity() {
     abstract fun Content()
 }
 
-fun ComponentActivity.ThemeStateContainer(
-    useMiuixTheme: Boolean = false,
-    content: @Composable () -> Unit
-) {
+fun ComponentActivity.ThemeStateContainer(content: @Composable () -> Unit) {
     // We keep this as a mutable state, so that we can track changes inside the composition.
     // This allows us to react to dark/light mode changes.
     var themeState by mutableStateOf(
@@ -158,17 +148,11 @@ fun ComponentActivity.ThemeStateContainer(
     }
 
     setContent {
-        if (useMiuixTheme) {
-            ThanoxMiuixTheme(darkTheme = themeState.darkTheme) {
-                content()
-            }
-        } else {
-            ThanoxTheme(
-                darkTheme = themeState.darkTheme,
-                disableDynamicTheming = themeState.disableDynamicTheming,
-            ) {
-                content()
-            }
+        ThanoxTheme(
+            darkTheme = themeState.darkTheme,
+            disableDynamicTheming = themeState.disableDynamicTheming,
+        ) {
+            content()
         }
     }
 }

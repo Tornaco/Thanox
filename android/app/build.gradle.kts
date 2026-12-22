@@ -97,8 +97,7 @@ android {
     }
 }
 
-// miuix / Compose 的 AAR metadata compileSdk 门槛检查已在根 build.gradle.kts 全局跳过；
-// minSdk 门槛由 AndroidManifest.xml 的 tools:overrideLibrary 覆盖。
+// Compose 1.13 的 AAR metadata compileSdk 门槛检查已在 gradle.properties 全局跳过。
 base {
     archivesName.set("thanox_${Configs.thanoxVersionName}(${Configs.thanoxVersionCode})")
 }

@@ -68,13 +68,6 @@ dependencies {
     implementation(libs.accompanist.flowlayout)
     implementation(libs.accompanist.navigation.animation)
 
-    // miuix (Android artifacts) — HyperOS/MIUI 风格组件与玻璃模糊特效
-    implementation(libs.miuix.ui)
-    implementation(libs.miuix.blur)
-    implementation(libs.miuix.glass)
-    implementation(libs.miuix.nav)
-    implementation(libs.miuix.icons.symbol)
-
     implementation(libs.compose.markdown)
 
     implementation(libs.lottie.compose)

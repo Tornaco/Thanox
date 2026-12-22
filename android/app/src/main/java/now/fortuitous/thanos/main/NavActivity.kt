@@ -48,9 +48,6 @@ import tornaco.apps.thanox.MainGraph
 class NavActivity : ComposeThemeActivity() {
     private val storageHelper = SimpleStorageHelper(this)
 
-    // A/B 验证 miuix 主题：仅主导航页启用，其余页面保持 Material Expressive。
-    override val useMiuixTheme: Boolean = false
-
     object Starter {
         @JvmStatic
         fun start(context: Context?) {

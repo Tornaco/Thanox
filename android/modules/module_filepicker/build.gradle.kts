@@ -2,8 +2,7 @@ import tornaco.project.android.thanox.Configs.resPrefix
 
 plugins {
     alias(libs.plugins.agp.lib)
-    alias(libs.plugins.kotlin.kapt)
-    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.legacy.kapt)
 }
 
 android {

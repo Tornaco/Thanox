@@ -4,6 +4,9 @@ rootProject.name = "Thanox"
 
 pluginManagement {
     repositories {
+        maven(url = "https://maven.aliyun.com/repository/gradle-plugin")
+        maven(url = "https://maven.aliyun.com/repository/google")
+        maven(url = "https://maven.aliyun.com/repository/public")
         gradlePluginPortal()
         google()
         mavenCentral()
@@ -13,14 +16,16 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
+        // 国内镜像前置：dl.google.com 在部分网络下 TLS 握手会被中断。
+        maven(url = "https://maven.aliyun.com/repository/google")
+        maven(url = "https://maven.aliyun.com/repository/public/")
         google()
         mavenCentral()
         mavenLocal()
-        
-        maven(url = "https://maven.aliyun.com/repository/public/")
+
         maven(url = "https://jitpack.io")
         maven(url = "https://oss.sonatype.org/content/repositories/snapshots")
-        jcenter()
+        maven(url = "https://jcenter.bintray.com")
     }
 }
 
@@ -96,10 +101,14 @@ val internalProjects = listOf(
 )
 
 internalProjects.forEach {
+    val dir = file("internal/Thanox-Internal${it.replace(":", File.separator)}")
+    // Gradle 9 requires every included project to have an existing directory.
+    if (!dir.exists()) {
+        println("internalProject skipped (missing dir): $it")
+        return@forEach
+    }
     println("internalProject: $it")
     include(it)
-
-    val dir = file("internal/Thanox-Internal${it.replace(":", File.separator)}")
     project(it).projectDir = dir
 
 }

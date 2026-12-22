@@ -28,22 +28,21 @@ fun Project.addAidlTask() {
                 tree.forEach { file ->
                     if (file.name.endsWith(".aidl")) {
                         val aidlPath = file.path
-                        exec {
-                            commandLine(
-                                *arrayOf(
-                                    aidl(),
-                                    "-I$srcDir",
-                                    "--out=$outDir",
-                                    "-p$projectPrebuiltAndroidSdkDir/framework.aidl",
-                                    "-p$projectPrebuiltAndroidSdkDir/thanos.aidl",
-                                    aidlPath
-                                ).also {
-                                    println("Commnand: ${it.joinToString(" ")}")
-                                }
-                            )
-                        }.apply {
-                            println("********* $this")
-                        }
+                        val command = arrayOf(
+                            aidl(),
+                            "-I$srcDir",
+                            "--out=$outDir",
+                            "-p$projectPrebuiltAndroidSdkDir/framework.aidl",
+                            "-p$projectPrebuiltAndroidSdkDir/thanos.aidl",
+                            aidlPath
+                        )
+                        println("Command: ${command.joinToString(" ")}")
+                        val process = ProcessBuilder(*command)
+                            .directory(project.projectDir)
+                            .inheritIO()
+                            .start()
+                        val exitCode = process.waitFor()
+                        check(exitCode == 0) { "AIDL failed for $aidlPath with exit code $exitCode" }
                     }
                 }
             }

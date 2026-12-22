@@ -20,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.elvishew.xlog.XLog
 import github.tornaco.android.thanos.module.compose.common.LocalActivity
 import github.tornaco.android.thanos.module.compose.common.widget.CommonDialog
 import github.tornaco.android.thanos.module.compose.common.widget.LinkText
@@ -29,12 +28,7 @@ import github.tornaco.android.thanos.support.FeatureGrid
 
 @Composable
 fun SuggestedFeatEntries() {
-    val activity = runCatching {
-        LocalActivity.current
-    }.getOrElse {
-        XLog.e("No LocalActivity..${Throwable().stackTraceToString()}")
-        null
-    }
+    val activity = LocalActivity.current
     if (activity != null) {
         val viewModel = hiltViewModel<NavViewModel2>()
         LaunchedEffect(viewModel) {

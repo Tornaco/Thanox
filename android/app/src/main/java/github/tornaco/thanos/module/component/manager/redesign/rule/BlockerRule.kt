@@ -66,7 +66,7 @@ object BlockerRules {
                 jsonString,
                 object : TypeToken<List<BlockerRule>>() {}.type
             )
-            rules = rawRules.map { rule ->
+            rules = rawRules.orEmpty().map { rule ->
                 CompiledRule(rule, rule.searchKeyword?.map { Regex(it) } ?: emptyList())
             }
         }.onFailure {

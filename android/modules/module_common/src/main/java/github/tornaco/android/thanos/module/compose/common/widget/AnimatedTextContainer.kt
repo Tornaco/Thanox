@@ -24,7 +24,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.with
+import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 
 @OptIn(ExperimentalAnimationApi::class)
@@ -34,7 +34,7 @@ inline fun AnimatedTextContainer(text: String, crossinline content: @Composable 
         targetState = text,
         transitionSpec = {
             // Compare the incoming number with the previous number.
-            (slideInVertically { height -> height } + fadeIn() with
+            (slideInVertically { height -> height } + fadeIn() togetherWith
                     slideOutVertically { height -> -height } + fadeOut())
                 .using(
                     // Disable clipping since the faded slide-in/out should

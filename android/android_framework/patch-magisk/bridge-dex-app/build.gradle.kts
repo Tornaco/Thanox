@@ -40,9 +40,10 @@ dependencies {
 
 tasks.register("extractBridgeJar", Jar::class.java) {
     group = "dex"
-    from(zipTree("$buildDir/outputs/apk/release/bridge-dex-app-release-unsigned.apk"))
+    val outputsDir = layout.buildDirectory.dir("outputs")
+    from(zipTree(outputsDir.map { it.file("apk/release/bridge-dex-app-release-unsigned.apk") }))
     include("classes.dex")
-    destinationDirectory.set(file("$buildDir").resolve("outputs"))
+    destinationDirectory.set(outputsDir)
     archiveFileName.set("thanox-bridge.jar")
 }
 

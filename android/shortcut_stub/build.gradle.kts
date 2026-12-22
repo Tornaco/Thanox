@@ -72,16 +72,10 @@ android {
         dataBinding = false
     }
 
-    applicationVariants.all {
-        val versionName = versionName
-        outputs.all {
-            val impl =
-                this as com.android.build.gradle.internal.api.ApkVariantOutputImpl
-            impl.outputFileName =
-                "shortcut_stub_template_${versionName}(${Configs.thanoxVersionCode}).apk"
-            log("impl.outputFileName changed to:${impl.outputFileName}")
-        }
-    }
+}
+
+base {
+    archivesName.set("shortcut_stub_template(${Configs.thanoxVersionCode})")
 }
 
 dependencies {

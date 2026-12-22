@@ -1,5 +1,5 @@
-import com.android.build.gradle.api.AndroidBasePlugin
-import com.github.megatronking.stringfog.plugin.StringFogExtension
+import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.dsl.LibraryExtension
 import tornaco.project.android.thanox.Configs
 import tornaco.project.android.thanox.Configs.outDir
 import tornaco.project.android.thanox.Configs.thanoxVersionCode
@@ -13,18 +13,16 @@ buildscript {
         mavenLocal()
     }
     dependencies {
-        classpath(libs.stringfog.plugin)
-        classpath(libs.stringfog.xor)
     }
 }
 
 plugins {
     alias(libs.plugins.agp.lib) apply false
     alias(libs.plugins.agp.app) apply false
+    alias(libs.plugins.legacy.kapt) apply false
 
     alias(libs.plugins.kotlin.jvm) apply false
-    alias(libs.plugins.kotlin.android) apply false
-    alias(libs.plugins.kotlin.kapt) apply false
+    alias(libs.plugins.ksp) apply false
     alias(libs.plugins.kotlin.parcelize) apply false
     alias(libs.plugins.dagger.hilt.android) apply false
 
@@ -65,8 +63,10 @@ fun printVersions() {
 }
 
 
-val androidSourceCompatibility by extra(JavaVersion.VERSION_21)
-val androidTargetCompatibility by extra(JavaVersion.VERSION_21)
+val androidSourceCompatibility = JavaVersion.VERSION_21
+val androidTargetCompatibility = JavaVersion.VERSION_21
+// kotlin-reflect is versioned in lockstep with Kotlin; `libs.versions.kotlin` clashes with the `kotlin` DSL extension.
+val kotlinVersion: String = libs.versions.kotlin.reflect.get()
 
 subprojects {
     log("subprojects: ${this.name}")
@@ -86,8 +86,10 @@ subprojects {
         options.encoding = "UTF-8"
     }
 
-    plugins.withType(com.android.build.gradle.api.AndroidBasePlugin::class.java) {
-        extensions.configure(com.android.build.api.dsl.CommonExtension::class.java) {
+    layout.buildDirectory.set(file("${outDir}${path.replace(":", File.separator)}"))
+
+    plugins.withId("com.android.application") {
+        extensions.configure<ApplicationExtension> {
             compileSdk = Configs.compileSdkVersion
             ndkVersion = Configs.ndkVersion
 
@@ -99,12 +101,37 @@ subprojects {
 
             defaultConfig {
                 minSdk = Configs.minSdkVersion
-                if (this is com.android.build.api.dsl.ApplicationDefaultConfig) {
-                    targetSdk = Configs.targetSdkVersion
-                    versionCode = Configs.thanoxVersionCode
-                    versionName = Configs.thanoxVersionName
-                    testInstrumentationRunner = Configs.testRunner
+                targetSdk = Configs.targetSdkVersion
+                versionCode = Configs.thanoxVersionCode
+                versionName = Configs.thanoxVersionName
+                testInstrumentationRunner = Configs.testRunner
+            }
+
+            lint {
+                abortOnError = true
+                checkReleaseBuilds = false
+            }
+
+            compileOptions {
+                sourceCompatibility = androidSourceCompatibility
+                targetCompatibility = androidTargetCompatibility
+            }
+        }
+    }
+
+    plugins.withId("com.android.library") {
+        extensions.configure<LibraryExtension> {
+            compileSdk = Configs.compileSdkVersion
+            ndkVersion = Configs.ndkVersion
+
+            externalNativeBuild {
+                cmake {
+                    version = "3.22.1+"
                 }
+            }
+
+            defaultConfig {
+                minSdk = Configs.minSdkVersion
             }
 
             lint {
@@ -117,6 +144,10 @@ subprojects {
                 targetCompatibility = androidTargetCompatibility
             }
 
+            // AGP 9 no longer creates the "release" component implicitly.
+            publishing {
+                singleVariant("release")
+            }
         }
     }
 
@@ -127,27 +158,19 @@ subprojects {
         }
     }
 
-    project.afterEvaluate {
-        val hasAndroidPlugin = project.plugins.hasPlugin(AndroidBasePlugin::class)
-        log("Check publishing subproject: ${project.name}, hasAndroidPlugin: $hasAndroidPlugin")
-        val fogModules = listOf("")
-        if (fogModules.contains(project.name)) {
-            log("Fogging: ${project.name}")
-            project.plugins.apply("stringfog")
+    configurations.all {
+        resolutionStrategy.cacheChangingModulesFor(0, TimeUnit.SECONDS)
 
-            project.configure<StringFogExtension> {
-                implementation = "com.github.megatronking.stringfog.xor.StringFogImpl"
-                enable = true
-                kg = com.github.megatronking.stringfog.plugin.kg.RandomKeyGenerator()
-                mode = com.github.megatronking.stringfog.plugin.StringFogMode.bytes
-            }
-            project.dependencies {
-                add("implementation", libs.stringfog.xor)
+        // Dagger/Hilt's bundled kotlin-metadata-jvm (2.2.x) cannot read Kotlin 2.5 metadata;
+        // align it with the project's Kotlin version for the Hilt annotation processor only.
+        if (name.startsWith("hiltAnnotationProcessor")) {
+            resolutionStrategy.eachDependency {
+                if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-metadata-jvm") {
+                    useVersion(kotlinVersion)
+                }
             }
         }
     }
-
-    buildDir = file("${outDir}${path.replace(":", File.separator)}")
 }
 
-rootProject.buildDir = outDir
+rootProject.layout.buildDirectory.set(outDir)

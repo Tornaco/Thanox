@@ -8,8 +8,8 @@ import kotlin.random.Random
 
 plugins {
     alias(libs.plugins.agp.app)
-    alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.legacy.kapt)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.dagger.hilt.android)
     alias(libs.plugins.compose.compiler)
@@ -84,17 +84,6 @@ android {
         dataBinding = true
     }
 
-    applicationVariants.all {
-        val versionName = versionName
-        outputs.all {
-            val impl =
-                this as com.android.build.gradle.internal.api.ApkVariantOutputImpl
-            impl.outputFileName =
-                "thanox_${versionName}(${Configs.thanoxVersionCode}).apk"
-            log("impl.outputFileName changed to:${impl.outputFileName}")
-        }
-    }
-
     packaging {
         resources.excludes.add("META-INF/rxjava.properties")
         resources.excludes.add("META-INF/androidx.room_room-runtime.version")
@@ -108,10 +97,16 @@ android {
     }
 }
 
+// miuix / Compose 的 AAR metadata compileSdk 门槛检查已在根 build.gradle.kts 全局跳过；
+// minSdk 门槛由 AndroidManifest.xml 的 tools:overrideLibrary 覆盖。
+base {
+    archivesName.set("thanox_${Configs.thanoxVersionName}(${Configs.thanoxVersionCode})")
+}
+
 dependencies {
     implementation(libs.dagger.hilt.android)
     implementation(libs.dagger.hilt.navigation.compose)
-    kapt(libs.dagger.hilt.android.compiler)
+    ksp(libs.dagger.hilt.android.compiler)
     implementation(libs.dagger.hilt.android)
 
     implementation(libs.glide.landscapist)
@@ -289,19 +284,17 @@ typealias UUID = java.util.UUID
 typealias Date = java.util.Date
 
 typealias GoogleFiles = com.google.common.io.Files
-afterEvaluate {
-    android.applicationVariants.forEach { variant ->
+androidComponents {
+    onVariants { variant ->
         // Package magisk mods.
-        val variantCapped = variant.name.capitalize()
+        val variantCapped = variant.name.replaceFirstChar { it.uppercase() }
         log("variantCapped=${variantCapped}")
         val processResTaskName = "process${variantCapped}Resources"
         log("processResTaskName=${processResTaskName}")
-        val task: Task? = runCatching {
-            tasks.getByPath(processResTaskName)
-        }.getOrNull()
-        log("processResTask=${task}")
-        task?.doLast {
-            packageMagiskRes(processResTaskName)
+        tasks.matching { it.name == processResTaskName }.configureEach {
+            doLast {
+                packageMagiskRes(processResTaskName)
+            }
         }
     }
 }
@@ -342,14 +335,18 @@ fun Project.packageMagiskRes(processResTaskName: String) {
                 }
 
                 modFiles.forEach { modFile ->
-                    exec {
-                        workingDir(resFile.parentFile)
-                        commandLine(
-                            aapt,
-                            "add -v",
-                            resFile.name,
-                            modFile.path
-                        )
+                    val process = ProcessBuilder(
+                        aapt,
+                        "add -v",
+                        resFile.name,
+                        modFile.path
+                    )
+                        .directory(resFile.parentFile)
+                        .inheritIO()
+                        .start()
+                    val exitCode = process.waitFor()
+                    check(exitCode == 0) {
+                        "aapt add failed for ${modFile.path} with exit code $exitCode"
                     }
                 }
             }

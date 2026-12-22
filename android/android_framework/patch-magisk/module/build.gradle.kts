@@ -1,5 +1,3 @@
-import kotlinx.coroutines.delay
-import org.jetbrains.kotlin.daemon.common.toHexString
 import tornaco.project.android.thanox.Configs
 import tornaco.project.android.thanox.Configs.magiskModuleBuildDir
 import tornaco.project.android.thanox.Configs.outDir
@@ -70,16 +68,16 @@ fun calcSha256(file: File): String {
     file.forEachBlock(4096) { buffer, bytesRead ->
         md.update(buffer, 0, bytesRead)
     }
-    return md.digest().toHexString()
+    return md.digest().joinToString("") { "%02x".format(it) }
 }
 
-afterEvaluate {
-    val extractBridgeJar = project(":android_framework:patch-magisk:bridge-dex-app")
-        .tasks.named("extractBridgeJar")
+androidComponents {
+    onVariants { variant ->
+        val extractBridgeJar = project(":android_framework:patch-magisk:bridge-dex-app")
+            .tasks.named("extractBridgeJar")
 
-    android.libraryVariants.forEach { variant ->
-        val variantCapped = variant.name.capitalize()
-        val variantLowered = variant.name.toLowerCase()
+        val variantCapped = variant.name.replaceFirstChar { it.uppercase() }
+        val variantLowered = variant.name.lowercase()
         val zipName = "${magiskModuleId.replace('_', '-')}-${moduleVersion}-${variantLowered}.zip"
 
         task("prepareMagiskFiles${variantCapped}") {
@@ -170,7 +168,8 @@ afterEvaluate {
             destinationDirectory.set(outDir)
         }
 
-        variant.assembleProvider.get().finalizedBy("zip${variantCapped}")
+        tasks.matching { it.name == "assemble$variantCapped" }.configureEach {
+            finalizedBy("zip${variantCapped}")
+        }
     }
-
 }

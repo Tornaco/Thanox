@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.agp.lib)
-    alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.legacy.kapt)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.dagger.hilt.android)
@@ -44,7 +44,7 @@ dependencies {
 
     implementation(libs.dagger.hilt.android)
     implementation(libs.dagger.hilt.navigation.compose)
-    kapt(libs.dagger.hilt.android.compiler)
+    ksp(libs.dagger.hilt.android.compiler)
     implementation(libs.dagger.hilt.android)
 
     implementation(libs.glide)
@@ -67,6 +67,13 @@ dependencies {
     implementation(libs.accompanist.swiperefresh)
     implementation(libs.accompanist.flowlayout)
     implementation(libs.accompanist.navigation.animation)
+
+    // miuix (Android artifacts) — HyperOS/MIUI 风格组件与玻璃模糊特效
+    implementation(libs.miuix.ui)
+    implementation(libs.miuix.blur)
+    implementation(libs.miuix.glass)
+    implementation(libs.miuix.nav)
+    implementation(libs.miuix.icons.symbol)
 
     implementation(libs.compose.markdown)
 

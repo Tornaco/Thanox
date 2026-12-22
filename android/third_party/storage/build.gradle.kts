@@ -2,12 +2,11 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
   id("com.android.library")
-  alias(libs.plugins.kotlin.android)
 }
 
 android {
   namespace = "com.anggrayudi.storage"
-  compileSdk = 36
+  compileSdk = 37
   resourcePrefix = "ss_"
 
   defaultConfig {

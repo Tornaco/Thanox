@@ -3,13 +3,12 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
   id("com.android.library")
   id("org.jetbrains.kotlin.plugin.parcelize")
-  alias(libs.plugins.kotlin.android)
   alias(libs.plugins.compose.compiler)
 }
 
 android {
   namespace = "com.anggrayudi.storage.compose"
-  compileSdk = 36
+  compileSdk = 37
   resourcePrefix = "ss_"
 
   defaultConfig {

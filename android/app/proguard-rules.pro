@@ -279,6 +279,9 @@
 -dontwarn android.content.pm.SuspendDialogInfo
 -dontwarn android.content.pm.UserInfo
 -dontwarn android.graphics.GraphicBuffer
+# compileSdk 37 的 android.jar 已移除 FingerprintManager（改为 BiometricPrompt）。
+-dontwarn android.hardware.fingerprint.FingerprintManager
+-dontwarn android.hardware.fingerprint.**
 -dontwarn android.net.INetworkScoreCache
 -dontwarn android.net.NetworkKey
 -dontwarn android.net.NetworkScoreManager

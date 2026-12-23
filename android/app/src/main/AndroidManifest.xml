@@ -231,6 +231,10 @@
             android:exported="false"
             android:label="@string/module_notification_recorder_feature_title_notification_recorder" />
         <activity
+            android:name="now.fortuitous.thanos.audio.history.AudioHistoryActivity"
+            android:exported="false"
+            android:label="@string/audio_history_title" />
+        <activity
             android:name="github.tornaco.android.thanox.module.notification.recorder.ui.stats.StatsActivity"
             android:exported="false"
             android:label="@string/module_notification_recorder_stats" />

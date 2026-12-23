@@ -436,6 +436,13 @@ object PrebuiltFeatures {
                 )
             ),
             FeatureItem(
+                id = PrebuiltFeatureIds.ID_AUDIO_HISTORY,
+                packedIconRes = R.drawable.ic_nav_audio_history,
+                iconRes = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_volume_up_fill,
+                titleRes = github.tornaco.android.thanos.res.R.string.audio_history_title,
+                themeColor = R.color.nav_icon_audio_history
+            ),
+            FeatureItem(
                 id = PrebuiltFeatureIds.ID_WECHAT_PUSH,
                 packedIconRes = R.drawable.ic_nav_wechat_push,
                 iconRes = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_wechat_2_fill,

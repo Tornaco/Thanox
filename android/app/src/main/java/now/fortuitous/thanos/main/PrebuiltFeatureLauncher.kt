@@ -111,6 +111,10 @@ class PrebuiltFeatureLauncher(
                     NotificationRecordActivity.start(context)
                 }
 
+                PrebuiltFeatureIds.ID_AUDIO_HISTORY -> {
+                    now.fortuitous.thanos.audio.history.AudioHistoryActivity.start(context)
+                }
+
                 PrebuiltFeatureIds.ID_TRAMPOLINE -> {
                     AppFeatureManager.withSubscriptionStatus(context) {
                         if (it) {

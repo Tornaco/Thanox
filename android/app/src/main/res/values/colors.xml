@@ -15,6 +15,7 @@
     <color name="nav_icon_op_remind">#a1887f</color>
     <color name="nav_icon_screen_on_notification">#4dd0e1</color>
     <color name="nav_icon_nr">#ba68c8</color>
+    <color name="nav_icon_audio_history">#64b5f6</color>
     <color name="nav_icon_activity_replacement">#ff8a65</color>
     <color name="nav_icon_profile">#7986cb</color>
     <color name="nav_icon_smart_standby">#90a4ae</color>

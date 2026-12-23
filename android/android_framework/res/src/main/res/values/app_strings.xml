@@ -1679,5 +1679,27 @@ If you are already a paid user of Thanox or Thanox Pro, you do not need to subsc
     <string name="ops2_search">Search</string>
     <string name="ops2_result_count">%1$d items</string>
     <string name="ops2_no_result">No matching results</string>
+    <string name="audio_history_title">Sound history</string>
+    <string name="audio_history_search">Search sound history</string>
+    <string name="audio_history_enable">Record sound history</string>
+    <string name="audio_history_clear">Clear history</string>
+    <string name="audio_history_clear_confirm">Clear all sound history records?</string>
+    <string name="audio_history_count">%1$d records</string>
+    <string name="audio_history_empty">No sound history yet</string>
+    <string name="audio_history_all_apps">All apps</string>
+    <string name="audio_history_ongoing">Playing now</string>
+    <string name="audio_history_duration">Lasted %1$s</string>
+    <string name="audio_history_usage_all">All types</string>
+    <string name="audio_history_usage_media">Media</string>
+    <string name="audio_history_usage_game">Game</string>
+    <string name="audio_history_usage_notification">Notification</string>
+    <string name="audio_history_usage_ringtone">Ringtone</string>
+    <string name="audio_history_usage_alarm">Alarm</string>
+    <string name="audio_history_usage_communication">Call</string>
+    <string name="audio_history_usage_navigation">Navigation</string>
+    <string name="audio_history_usage_system">System</string>
+    <string name="audio_history_usage_other">Other</string>
+    <string name="audio_history_load_more">Load more</string>
+    <string name="audio_history_loading">Loading…</string>
 
 </resources>

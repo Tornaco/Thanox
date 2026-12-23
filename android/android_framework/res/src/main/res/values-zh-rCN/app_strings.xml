@@ -1633,5 +1633,27 @@
     <string name="ops2_search">搜索</string>
     <string name="ops2_result_count">共 %1$d 项</string>
     <string name="ops2_no_result">没有匹配的结果</string>
+    <string name="audio_history_title">声音记录</string>
+    <string name="audio_history_search">搜索声音记录</string>
+    <string name="audio_history_enable">记录声音历史</string>
+    <string name="audio_history_clear">清空记录</string>
+    <string name="audio_history_clear_confirm">确定清空所有声音历史记录吗？</string>
+    <string name="audio_history_count">共 %1$d 条</string>
+    <string name="audio_history_empty">暂无声音记录</string>
+    <string name="audio_history_all_apps">全部应用</string>
+    <string name="audio_history_ongoing">正在发声</string>
+    <string name="audio_history_duration">持续 %1$s</string>
+    <string name="audio_history_usage_all">全部用途</string>
+    <string name="audio_history_usage_media">媒体</string>
+    <string name="audio_history_usage_game">游戏</string>
+    <string name="audio_history_usage_notification">通知</string>
+    <string name="audio_history_usage_ringtone">铃声</string>
+    <string name="audio_history_usage_alarm">闹钟</string>
+    <string name="audio_history_usage_communication">通话</string>
+    <string name="audio_history_usage_navigation">导航</string>
+    <string name="audio_history_usage_system">系统</string>
+    <string name="audio_history_usage_other">其他</string>
+    <string name="audio_history_load_more">加载更多</string>
+    <string name="audio_history_loading">加载中…</string>
 
 </resources>

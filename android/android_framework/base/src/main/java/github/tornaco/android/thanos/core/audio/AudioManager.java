@@ -17,6 +17,8 @@
 
 package github.tornaco.android.thanos.core.audio;
 
+import java.util.List;
+
 import github.tornaco.android.thanos.core.pm.Pkg;
 import lombok.SneakyThrows;
 
@@ -35,5 +37,40 @@ public class AudioManager {
     @SneakyThrows
     public boolean hasAudioFocus(String pkgName) {
         return server.hasAudioFocus(Pkg.currentUserPkg(pkgName));
+    }
+
+    @SneakyThrows
+    public List<AudioRecord> getAudioRecordsByPage(int offset, int limit, String keyword, String pkgName) {
+        return server.getAudioRecordsByPage(offset, limit, keyword, pkgName);
+    }
+
+    @SneakyThrows
+    public List<AudioRecord> getAudioRecordsByPage(int offset, int limit) {
+        return getAudioRecordsByPage(offset, limit, null, null);
+    }
+
+    @SneakyThrows
+    public int getAudioRecordCount() {
+        return server.getAudioRecordCount();
+    }
+
+    @SneakyThrows
+    public List<String> getAudioRecordPackages() {
+        return server.getAudioRecordPackages();
+    }
+
+    @SneakyThrows
+    public void clearAudioRecords() {
+        server.clearAudioRecords();
+    }
+
+    @SneakyThrows
+    public boolean isAudioRecordEnabled() {
+        return server.isAudioRecordEnabled();
+    }
+
+    @SneakyThrows
+    public void setAudioRecordEnabled(boolean enabled) {
+        server.setAudioRecordEnabled(enabled);
     }
 }

@@ -1618,7 +1618,11 @@ If you are already a paid user of Thanox or Thanox Pro, you do not need to subsc
 
     <string name="running_apps_count">Running %1$d apps</string>
     <string name="one_key_clear">Clear</string>
+    <string name="view_processes">View processes</string>
     <string name="nav_tab_home">Home</string>
     <string name="nav_tab_settings">Settings</string>
+    <string name="settings_ui_feature_icon_shape">Home icon shape</string>
+    <string name="settings_ui_feature_icon_shape_circle">Circle</string>
+    <string name="settings_ui_feature_icon_shape_rounded_square">Rounded square</string>
 
 </resources>

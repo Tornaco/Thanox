@@ -20,7 +20,11 @@
 
 package now.fortuitous.thanos.main
 
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,6 +43,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.pullrefresh.pullRefresh
@@ -69,11 +74,11 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -86,11 +91,13 @@ import androidx.core.content.ContextCompat
 import androidx.core.text.HtmlCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import coil.compose.AsyncImage
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import github.tornaco.android.thanos.R
 import github.tornaco.android.thanos.main.launchSubscribeActivity
+import github.tornaco.android.thanos.module.compose.common.infra.Pref
 import github.tornaco.android.thanos.module.compose.common.requireActivity
 import github.tornaco.android.thanos.module.compose.common.theme.LocalThanoxColorSchema
+import github.tornaco.android.thanos.module.compose.common.theme.ThemeSettings
 import github.tornaco.android.thanos.module.compose.common.theme.cardCornerSize
 import github.tornaco.android.thanos.module.compose.common.widget.AnimatedTextContainer
 import github.tornaco.android.thanos.module.compose.common.widget.AutoResizeText
@@ -194,7 +201,7 @@ fun NavScreen() {
                     .zIndex(if (selectedTab == 1) 1f else 0f)
                     .alpha(if (selectedTab == 1) 1f else 0f)
             ) {
-                SettingsScreen()
+                SettingsScreen(bottomContentPadding = 88.dp)
             }
         }
 
@@ -313,9 +320,6 @@ private fun HomeTab(
                 onHeaderClick = {
                     viewModel.headerClick(activity)
                 },
-                onClearClick = {
-                    PrebuiltFeatureLauncher(activity) {}.launch(PrebuiltFeatureIds.ID_ONE_KEY_CLEAR)
-                },
                 createShortcut = {
                     PrebuiltFeatureShortcutActivity.ShortcutHelper.addShortcut(
                         activity,
@@ -402,7 +406,6 @@ private fun NavContent(
     contentPadding: PaddingValues,
     state: NavState,
     onHeaderClick: () -> Unit,
-    onClearClick: () -> Unit,
     onFeatureItemClick: (FeatureItem) -> Unit,
     createShortcut: (FeatureItem) -> Unit,
 ) {
@@ -430,8 +433,7 @@ private fun NavContent(
                             .padding(horizontal = 16.dp)
                             .padding(top = 12.dp),
                         headerInfo = state.statusHeaderInfo,
-                        onHeaderClick = onHeaderClick,
-                        onClearClick = onClearClick
+                        onHeaderClick = onHeaderClick
                     )
                 }
                 else -> {
@@ -554,6 +556,7 @@ fun FeatureItem(
     item: FeatureItem,
     onItemClick: (FeatureItem) -> Unit,
     onItemLongClick: (FeatureItem) -> Unit,
+    iconShapeOverride: ThemeSettings.FeatureIconShape? = null,
 ) {
     Column(
         modifier = Modifier
@@ -567,37 +570,36 @@ fun FeatureItem(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top
     ) {
-        val density = LocalDensity.current
-        val iconSize: Float = remember {
-            with(density) {
-                52.dp.toPx()
-            }
-        }
-        val color = Color.Transparent
-        val customPainter = remember {
-            object : Painter() {
-                override val intrinsicSize: Size
-                    get() = Size(iconSize, iconSize)
-
-                override fun DrawScope.onDraw() {
-                    drawCircle(color = color)
-                }
-            }
-        }
         val context = LocalContext.current
-        AsyncImage(
-            model = item.packedIconRes,
-            placeholder = customPainter,
-            contentDescription = null,
-            filterQuality = FilterQuality.High,
-            onSuccess = {
-                val ld = it.result.drawable as LayerDrawable
-                val layer = ld.findDrawableByLayerId(R.id.settings_ic_foreground)
-                if (layer != null) {
-                    layer.setTint(ContextCompat.getColor(context, item.themeColor))
-                    ld.setDrawableByLayerId(R.id.settings_ic_foreground, layer)
-                }
-            })
+        val pref = remember(context) { Pref(context) }
+        val savedIconShape by pref.uiFeatureIconShape.collectAsStateWithLifecycle(
+            ThemeSettings.FeatureIconShape.CIRCLE
+        )
+        val surfaceShape = when (iconShapeOverride ?: savedIconShape) {
+            ThemeSettings.FeatureIconShape.CIRCLE -> CircleShape
+            ThemeSettings.FeatureIconShape.ROUNDED_SQUARE -> RoundedCornerShape(14.dp)
+        }
+        val (backgroundColor, foregroundDrawable) = remember(item.packedIconRes, item.themeColor, context) {
+            val layerDrawable = ContextCompat.getDrawable(context, item.packedIconRes) as LayerDrawable
+            val bg = (layerDrawable.getDrawable(0) as? GradientDrawable)?.color?.defaultColor
+                ?: android.graphics.Color.TRANSPARENT
+            val fg = layerDrawable.findDrawableByLayerId(R.id.settings_ic_foreground)?.mutate()
+            fg?.setTint(ContextCompat.getColor(context, item.themeColor))
+            Color(bg) to fg
+        }
+        Box(
+            modifier = Modifier
+                .size(52.dp)
+                .background(color = backgroundColor, shape = surfaceShape),
+            contentAlignment = Alignment.Center
+        ) {
+            if (foregroundDrawable != null) {
+                Image(
+                    painter = remember(foregroundDrawable) { AndroidDrawablePainter(foregroundDrawable) },
+                    contentDescription = null
+                )
+            }
+        }
         Spacer(modifier = Modifier.size(6.dp))
         AutoResizeText(
             modifier = Modifier,
@@ -794,5 +796,22 @@ fun AndroidVersionNotSupportedDialog(
             Text(text = stringResource(android.R.string.ok))
         }
     })
+}
+
+private class AndroidDrawablePainter(
+    private val drawable: Drawable
+) : Painter() {
+    override val intrinsicSize: Size
+        get() = Size(
+            drawable.intrinsicWidth.toFloat().coerceAtLeast(1f),
+            drawable.intrinsicHeight.toFloat().coerceAtLeast(1f)
+        )
+
+    override fun DrawScope.onDraw() {
+        drawable.setBounds(0, 0, size.width.toInt(), size.height.toInt())
+        drawIntoCanvas { canvas ->
+            drawable.draw(canvas.nativeCanvas)
+        }
+    }
 }
 

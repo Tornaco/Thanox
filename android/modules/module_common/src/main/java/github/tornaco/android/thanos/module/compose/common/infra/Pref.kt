@@ -17,6 +17,8 @@ private val UI_THEME_DARK_MODE_CONFIG =
     intPreferencesKey("UI_THEME_DARK_MODE_CONFIG")
 private val UI_THEME_DYNAMIC_COLOR =
     booleanPreferencesKey("UI_THEME_DYNAMIC_COLOR")
+private val UI_FEATURE_ICON_SHAPE =
+    intPreferencesKey("UI_FEATURE_ICON_SHAPE")
 
 class Pref(val context: Context) {
     val uiThemeDarkModeConfig: Flow<ThemeSettings.DarkThemeConfig> =
@@ -31,9 +33,22 @@ class Pref(val context: Context) {
         preferences[UI_THEME_DYNAMIC_COLOR] != false
     }
 
+    val uiFeatureIconShape: Flow<ThemeSettings.FeatureIconShape> =
+        context.dataStore.data.map { preferences ->
+            preferences[UI_FEATURE_ICON_SHAPE]?.let { ordinal ->
+                ThemeSettings.FeatureIconShape.entries.firstOrNull { it.ordinal == ordinal }
+            } ?: ThemeSettings.FeatureIconShape.CIRCLE
+        }
+
     suspend fun setUiThemeDynamicColor(enable: Boolean) {
         context.dataStore.edit {
             it[UI_THEME_DYNAMIC_COLOR] = enable
+        }
+    }
+
+    suspend fun setUiFeatureIconShape(shape: ThemeSettings.FeatureIconShape) {
+        context.dataStore.edit {
+            it[UI_FEATURE_ICON_SHAPE] = shape.ordinal
         }
     }
 

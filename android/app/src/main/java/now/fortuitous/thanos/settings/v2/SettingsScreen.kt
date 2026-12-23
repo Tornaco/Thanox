@@ -47,6 +47,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
@@ -99,7 +100,9 @@ import org.orbitmvi.orbit.compose.collectAsState
 import java.util.UUID
 
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(
+    bottomContentPadding: Dp = 0.dp
+) {
     Surface(
         modifier = Modifier.fillMaxSize(),
     ) {
@@ -239,14 +242,6 @@ fun SettingsScreen() {
                             }
                         }
                     },
-                    actions = {
-                        IconButton(onClick = { NavEditActivity.start(context) }) {
-                            Icon(
-                                painter = painterResource(id = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_apps_2_fill),
-                                contentDescription = stringResource(id = R.string.nav_edit_title)
-                            )
-                        }
-                    }
                 )
             },
         ) { paddingValues ->
@@ -256,7 +251,7 @@ fun SettingsScreen() {
                     .background(MaterialTheme.colorScheme.background)
                     .verticalScroll(rememberScrollState())
                     .consumeWindowInsets(paddingValues)
-                    .padding(bottom = 32.dp)
+                    .padding(bottom = 32.dp + bottomContentPadding)
                     .animateContentSize()
 
             ) {
@@ -423,8 +418,30 @@ private fun uiSettings(
         scope.launch { pref.serUiThemeDarkModeConfig(config) }
     }
     MenuDialog(darkModeDialog)
+
+    val iconShape by pref.uiFeatureIconShape.collectAsStateWithLifecycle(ThemeSettings.FeatureIconShape.CIRCLE)
+    val iconShapeTitle = stringResource(R.string.settings_ui_feature_icon_shape)
+    val iconShapeDialog = rememberMenuDialogState<Unit>(
+        title = { iconShapeTitle }, menuItems = ThemeSettings.FeatureIconShape.entries.map {
+            MenuDialogItem(id = it.name, title = featureIconShapeLabel(it))
+        }
+    ) { _, id ->
+        val shape = ThemeSettings.FeatureIconShape.valueOf(id)
+        scope.launch { pref.setUiFeatureIconShape(shape) }
+    }
+    MenuDialog(iconShapeDialog)
+
     return listOf(
         Preference.Category(stringResource(R.string.pre_category_ui)),
+
+        Preference.TextPreference(
+            icon = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_apps_2_fill,
+            title = stringResource(R.string.nav_edit_title),
+            hasLongSummary = false,
+            onClick = {
+                NavEditActivity.start(context)
+            }
+        ),
 
         Preference.SwitchPreference(
             icon = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_number_9,
@@ -462,6 +479,14 @@ private fun uiSettings(
                 darkModeDialog.show()
             }
         ),
+        Preference.TextPreference(
+            icon = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_apps_2_fill,
+            title = iconShapeTitle,
+            summary = featureIconShapeLabel(iconShape),
+            onClick = {
+                iconShapeDialog.show()
+            }
+        ),
     )
 }
 
@@ -471,6 +496,14 @@ private fun darkThemeConfigLabel(config: ThemeSettings.DarkThemeConfig): String 
         ThemeSettings.DarkThemeConfig.FOLLOW_SYSTEM -> stringResource(R.string.settings_ui_dark_mode_follow_system)
         ThemeSettings.DarkThemeConfig.LIGHT -> stringResource(R.string.settings_ui_dark_mode_light)
         ThemeSettings.DarkThemeConfig.DARK -> stringResource(R.string.settings_ui_dark_mode_dark)
+    }
+}
+
+@Composable
+private fun featureIconShapeLabel(shape: ThemeSettings.FeatureIconShape): String {
+    return when (shape) {
+        ThemeSettings.FeatureIconShape.CIRCLE -> stringResource(R.string.settings_ui_feature_icon_shape_circle)
+        ThemeSettings.FeatureIconShape.ROUNDED_SQUARE -> stringResource(R.string.settings_ui_feature_icon_shape_rounded_square)
     }
 }
 

@@ -26,6 +26,11 @@ data class ThemeSettings(
         DARK,
     }
 
+    enum class FeatureIconShape {
+        CIRCLE,
+        ROUNDED_SQUARE,
+    }
+
 }
 
 data class ThemeState(

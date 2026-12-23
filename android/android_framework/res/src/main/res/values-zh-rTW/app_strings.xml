@@ -1535,7 +1535,11 @@
 
     <string name="running_apps_count">正在運行 %1$d 個應用</string>
     <string name="one_key_clear">一鍵清理</string>
+    <string name="view_processes">查看進程</string>
     <string name="nav_tab_home">首頁</string>
     <string name="nav_tab_settings">設定</string>
+    <string name="settings_ui_feature_icon_shape">首頁圖示形狀</string>
+    <string name="settings_ui_feature_icon_shape_circle">圓形</string>
+    <string name="settings_ui_feature_icon_shape_rounded_square">圓角矩形</string>
 
 </resources>

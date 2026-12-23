@@ -3,4 +3,7 @@
     <string name="nav_title_thanox" tools:ignore="MissingTranslation">Thanox</string>
     <string name="nav_tab_home" tools:ignore="MissingTranslation">Home</string>
     <string name="nav_tab_settings" tools:ignore="MissingTranslation">Settings</string>
+    <string name="settings_ui_feature_icon_shape" tools:ignore="MissingTranslation">Home icon shape</string>
+    <string name="settings_ui_feature_icon_shape_circle" tools:ignore="MissingTranslation">Circle</string>
+    <string name="settings_ui_feature_icon_shape_rounded_square" tools:ignore="MissingTranslation">Rounded square</string>
 </resources>

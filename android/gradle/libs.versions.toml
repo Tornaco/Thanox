@@ -79,6 +79,7 @@ room = "2.7.1"
 room-compiler = "2.7.1"
 swiperefreshlayout = "1.1.0"
 material3-jvmstubs = "1.5.0"
+miuix = "0.9.5-rc06"
 
 [plugins]
 agp-lib = { id = "com.android.library", version.ref = "agp" }
@@ -214,3 +215,10 @@ room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 swiperefreshlayout = { module = "androidx.swiperefreshlayout:swiperefreshlayout", version.ref = "swiperefreshlayout" }
 
 androidx-material3-jvmstubs = { group = "androidx.compose.material3", name = "material3-jvmstubs", version.ref = "material3-jvmstubs" }
+
+# miuix — liquid glass floating bottom navigation bar (Android artifacts)
+miuix-ui = { module = "top.yukonga.miuix.kmp:miuix-ui-android", version.ref = "miuix" }
+miuix-blur = { module = "top.yukonga.miuix.kmp:miuix-blur-android", version.ref = "miuix" }
+miuix-glass = { module = "top.yukonga.miuix.kmp:miuix-glass-android", version.ref = "miuix" }
+miuix-nav = { module = "top.yukonga.miuix.kmp:miuix-nav-android", version.ref = "miuix" }
+miuix-icons-symbol = { module = "top.yukonga.miuix.kmp:miuix-icons-symbol-android", version.ref = "miuix" }

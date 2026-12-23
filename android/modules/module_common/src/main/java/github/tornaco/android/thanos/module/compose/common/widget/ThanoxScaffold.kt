@@ -44,11 +44,13 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.rememberBottomSheetScaffoldState
@@ -79,6 +81,8 @@ fun ThanoxMediumAppBarScaffold(
     floatingActionButton: @Composable () -> Unit = {},
     searchBarState: SearchBarState = rememberSearchBarState(),
     bottomBar: @Composable () -> Unit = {},
+    // 为 true 时顶部栏颜色固定，不随滚动变化（首页使用）。
+    fixedTopBarColor: Boolean = false,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -95,7 +99,8 @@ fun ThanoxMediumAppBarScaffold(
                 navigationIcon = navigationIcon,
                 onBackPressed = onBackPressed,
                 searchBarState = searchBarState,
-                scrollBehavior = scrollBehavior
+                scrollBehavior = scrollBehavior,
+                fixedTopBarColor = fixedTopBarColor
             )
         },
         floatingActionButton = floatingActionButton,
@@ -122,6 +127,7 @@ private fun ThanoxMediumTopAppBarContainer(
     onBackPressed: (() -> Unit)? = null,
     searchBarState: SearchBarState = rememberSearchBarState(),
     scrollBehavior: TopAppBarScrollBehavior? = null,
+    fixedTopBarColor: Boolean = false,
 ) {
     AnimatedContent(searchBarState.showSearchBar) {
         if (it) {
@@ -132,7 +138,8 @@ private fun ThanoxMediumTopAppBarContainer(
                 actions = actions,
                 navigationIcon = navigationIcon,
                 onBackPressed = onBackPressed,
-                scrollBehavior = scrollBehavior
+                scrollBehavior = scrollBehavior,
+                fixedTopBarColor = fixedTopBarColor
             )
         }
     }
@@ -145,13 +152,24 @@ private fun ThanoxMediumTopAppBar(
     navigationIcon: (@Composable () -> Unit)? = null,
     onBackPressed: (() -> Unit)? = null,
     scrollBehavior: TopAppBarScrollBehavior? = null,
+    fixedTopBarColor: Boolean = false,
 ) {
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val topBarColors: TopAppBarColors = if (fixedTopBarColor) {
+        TopAppBarDefaults.mediumTopAppBarColors(
+            containerColor = surfaceColor,
+            scrolledContainerColor = surfaceColor,
+        )
+    } else {
+        TopAppBarDefaults.mediumTopAppBarColors()
+    }
     MediumFlexibleTopAppBar(
         modifier = Modifier,
         title = title,
         titleHorizontalAlignment = Alignment.Start,
         actions = actions,
         scrollBehavior = scrollBehavior,
+        colors = topBarColors,
         navigationIcon = {
             onBackPressed?.let {
                 IconButton(onClick = {

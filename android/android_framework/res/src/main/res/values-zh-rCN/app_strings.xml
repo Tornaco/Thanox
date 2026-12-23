@@ -1580,5 +1580,7 @@
 
     <string name="running_apps_count">正在运行 %1$d 个应用</string>
     <string name="one_key_clear">一键清理</string>
+    <string name="nav_tab_home">首页</string>
+    <string name="nav_tab_settings">设置</string>
 
 </resources>

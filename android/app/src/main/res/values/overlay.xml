@@ -1,4 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name_thanox" tools:ignore="MissingTranslation">Thanox</string>
     <string name="nav_title_thanox" tools:ignore="MissingTranslation">Thanox</string>
+    <string name="nav_tab_home" tools:ignore="MissingTranslation">Home</string>
+    <string name="nav_tab_settings" tools:ignore="MissingTranslation">Settings</string>
 </resources>

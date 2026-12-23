@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- miuix-blur declares minSdk 33; app supports 26. Override at runtime (blur falls back when unsupported). -->
+    <uses-sdk tools:overrideLibrary="top.yukonga.miuix.kmp.blur,top.yukonga.miuix.kmp.glass,top.yukonga.miuix.kmp.ui,top.yukonga.miuix.kmp.nav,top.yukonga.miuix.kmp.icons.symbol,top.yukonga.miuix.kmp.material,top.yukonga.miuix.kmp.core,top.yukonga.miuix.kmp.squircle" />
+
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 

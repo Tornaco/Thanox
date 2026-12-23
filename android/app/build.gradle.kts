@@ -151,6 +151,13 @@ dependencies {
     implementation(libs.compose.material.icons.core)
     implementation(libs.compose.material.icons.extended)
 
+    // miuix — liquid glass floating bottom navigation bar
+    implementation(libs.miuix.ui)
+    implementation(libs.miuix.blur)
+    implementation(libs.miuix.glass)
+    implementation(libs.miuix.nav)
+    implementation(libs.miuix.icons.symbol)
+
     implementation(libs.orbit.compose)
     implementation(libs.orbit.viewmodel)
 

@@ -21,7 +21,6 @@
 package now.fortuitous.thanos.main
 
 import android.graphics.drawable.LayerDrawable
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,6 +30,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -45,8 +45,6 @@ import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DismissibleNavigationDrawer
-import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -55,19 +53,20 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
@@ -97,9 +96,7 @@ import github.tornaco.android.thanos.module.compose.common.widget.AnimatedTextCo
 import github.tornaco.android.thanos.module.compose.common.widget.AutoResizeText
 import github.tornaco.android.thanos.module.compose.common.widget.ClickableBadge
 import github.tornaco.android.thanos.module.compose.common.widget.FontSizeRange
-import github.tornaco.android.thanos.module.compose.common.widget.LargeSpacer
 import github.tornaco.android.thanos.module.compose.common.widget.Md3ExpPullRefreshIndicator
-import github.tornaco.android.thanos.module.compose.common.widget.SettingsAppBarActions
 import github.tornaco.android.thanos.module.compose.common.widget.ThanoxAlertDialog
 import github.tornaco.android.thanos.module.compose.common.widget.ThanoxMediumAppBarScaffold
 import github.tornaco.android.thanos.module.compose.common.widget.TinySpacer
@@ -112,9 +109,14 @@ import github.tornaco.android.thanos.support.main.NavCpuMemCard
 import github.tornaco.android.thanos.support.main.NavRunningAppsCard
 import github.tornaco.android.thanos.support.subscribe.LVLStateHolder
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import now.fortuitous.thanos.main.navbar.FloatingBottomBar
+import now.fortuitous.thanos.main.navbar.FloatingBottomBarItem
 import now.fortuitous.thanos.settings.v2.SettingsScreen
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.blur.Backdrop
+import top.yukonga.miuix.kmp.blur.layerBackdrop
+import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
+import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
 import util.AssetUtils
 
 @Composable
@@ -150,140 +152,218 @@ fun NavScreen() {
         viewModel.autoRefresh()
     }
 
-    val drawerState = rememberDrawerState(DrawerValue.Closed)
-    val scope = rememberCoroutineScope()
     val subState by LVLStateHolder.collectAsState()
 
-    DismissibleNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
+    // 底部导航：0=首页，1=设置。
+    var selectedTab by remember { mutableIntStateOf(0) }
+
+    // liquid glass 底栏需要采样其后方的内容层；不支持 RuntimeShader 时降级为纯色。
+    val blurEnabled = isRuntimeShaderSupported()
+    val backdrop = rememberLayerBackdrop(backgroundColor = MaterialTheme.colorScheme.surface)
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        // 内容层：首页与设置均保活，切换 tab 时只改显隐、不销毁重建，避免卡顿。
+        // 该层同时作为毛玻璃底栏的采样源。
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .then(if (blurEnabled) Modifier.layerBackdrop(backdrop) else Modifier)
+        ) {
             Box(
-                Modifier.fillMaxSize()
+                modifier = Modifier
+                    .fillMaxSize()
+                    .zIndex(if (selectedTab == 0) 1f else 0f)
+                    .alpha(if (selectedTab == 0) 1f else 0f)
+            ) {
+                HomeTab(
+                    state = state,
+                    subState = subState,
+                    activity = activity,
+                    viewModel = viewModel,
+                    isShowRebootConfirmationDialog = isShowRebootConfirmationDialog,
+                    onShowRebootConfirmation = { isShowRebootConfirmationDialog = it },
+                    isShowActiveDialog = isShowActiveDialog,
+                    onShowActive = { isShowActiveDialog = it },
+                    isShowFrameworkErrorDialog = isShowFrameworkErrorDialog,
+                    onShowFrameworkError = { isShowFrameworkErrorDialog = it }
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .zIndex(if (selectedTab == 1) 1f else 0f)
+                    .alpha(if (selectedTab == 1) 1f else 0f)
             ) {
                 SettingsScreen()
-                BackHandler(enabled = drawerState.isOpen) {
-                    scope.launch { drawerState.close() }
-                }
+            }
+        }
+
+        // 悬浮毛玻璃底栏。
+        FloatingBottomNavBar(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 16.dp),
+            selectedIndex = selectedTab,
+            onSelected = { selectedTab = it },
+            backdrop = backdrop,
+            blurEnabled = blurEnabled
+        )
+    }
+}
+
+@Composable
+private fun FloatingBottomNavBar(
+    modifier: Modifier,
+    selectedIndex: Int,
+    onSelected: (index: Int) -> Unit,
+    backdrop: Backdrop,
+    blurEnabled: Boolean,
+) {
+    FloatingBottomBar(
+        modifier = modifier,
+        selectedIndex = selectedIndex,
+        onSelected = onSelected,
+        backdrop = backdrop,
+        tabsCount = 2,
+        isBlurEnabled = blurEnabled,
+    ) { activateTab ->
+        FloatingBottomBarItem(
+            selected = selectedIndex == 0,
+            onClick = { activateTab(0) },
+        ) {
+            Icon(
+                painter = painterResource(id = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_home_5_fill),
+                contentDescription = null
+            )
+            Text(text = stringResource(id = R.string.nav_tab_home), fontSize = 11.sp, maxLines = 1)
+        }
+        FloatingBottomBarItem(
+            selected = selectedIndex == 1,
+            onClick = { activateTab(1) },
+        ) {
+            Icon(
+                painter = painterResource(id = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_settings_6_fill),
+                contentDescription = null
+            )
+            Text(text = stringResource(id = R.string.nav_tab_settings), fontSize = 11.sp, maxLines = 1)
+        }
+    }
+}
+
+@Composable
+@OptIn(androidx.compose.material.ExperimentalMaterialApi::class)
+private fun HomeTab(
+    state: NavState,
+    subState: LVLStateHolder.State,
+    activity: android.app.Activity,
+    viewModel: NavViewModel2,
+    isShowRebootConfirmationDialog: Boolean,
+    onShowRebootConfirmation: (Boolean) -> Unit,
+    isShowActiveDialog: Boolean,
+    onShowActive: (Boolean) -> Unit,
+    isShowFrameworkErrorDialog: Boolean,
+    onShowFrameworkError: (Boolean) -> Unit,
+) {
+    ThanoxMediumAppBarScaffold(
+        title = {
+            Row(verticalAlignment = CenterVertically) {
+                Text(stringResource(id = R.string.app_name_thanox))
+                TinySpacer()
+                AppBarBadges(
+                    state = state,
+                    subState = subState,
+                    onInactiveClick = { onShowActive(true) },
+                    onNeedRestartClick = { NeedToRestartActivity.Starter.start(activity) },
+                    onTryingAppClick = { launchSubscribeActivity(activity) {} },
+                    onFrameworkErrorClick = { onShowFrameworkError(true) })
             }
         },
-        content = {
-            ThanoxMediumAppBarScaffold(
-                title = {
-                    Row(verticalAlignment = CenterVertically) {
-                        Text(stringResource(id = R.string.app_name_thanox))
-                        TinySpacer()
-                        AppBarBadges(
-                            state = state,
-                            subState = subState,
-                            onInactiveClick = {
-                                isShowActiveDialog = true
-                            }, onNeedRestartClick = {
-                                NeedToRestartActivity.Starter.start(activity)
-                            }, onTryingAppClick = {
-                                launchSubscribeActivity(activity) {}
-                            }, onFrameworkErrorClick = {
-                                isShowFrameworkErrorDialog = true
-                            })
-                    }
-                },
-                navigationIcon = {
-                    SettingsAppBarActions(drawerState, false)
-                },
-                actions = {
-                    Row(modifier = Modifier, verticalAlignment = CenterVertically) {
-                        IconButton(onClick = {
-                            isShowRebootConfirmationDialog = true
-                        }) {
-                            Icon(
-                                painter = painterResource(id = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_restart_fill),
-                                contentDescription = "Reboot"
-                            )
-                        }
-                    }
-                }
-            ) { contentPadding ->
-                val subscribeDialogState = rememberThanoxBottomSheetState()
-                FeatureAccessDialog(subscribeDialogState)
-
-                val pullRefreshState =
-                    rememberPullRefreshState(state.isLoading, { viewModel.refresh() })
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(contentPadding)
-                        .pullRefresh(pullRefreshState),
-                ) {
-                    NavContent(
-                        contentPadding = PaddingValues(0.dp),
-                        state = state,
-                        onFeatureItemClick = {
-                            PrebuiltFeatureLauncher(activity) {}.launch(it.id)
-                        },
-                        onHeaderClick = {
-                            viewModel.headerClick(activity)
-                        },
-                        onClearClick = {
-                            PrebuiltFeatureLauncher(activity) {}.launch(PrebuiltFeatureIds.ID_ONE_KEY_CLEAR)
-                        },
-                        createShortcut = {
-                            PrebuiltFeatureShortcutActivity.ShortcutHelper.addShortcut(
-                                activity,
-                                it
-                            )
-                        })
-
-                    if (isShowRebootConfirmationDialog) {
-                        RestartDeviceConfirmationDialog(onRebootConfirmed = {
-                            isShowRebootConfirmationDialog = false
-                            viewModel.rebootDevice()
-                        }, onDismissRequest = {
-                            isShowRebootConfirmationDialog = false
-                        })
-                    }
-                    if (isShowActiveDialog) {
-                        ActiveDialog(onDismissRequest = {
-                            isShowActiveDialog = false
-                        })
-                    }
-                    if (isShowFrameworkErrorDialog) {
-                        FrameworkErrorDialog(onDismissRequest = {
-                            isShowFrameworkErrorDialog = false
-                        })
-                    }
-                    if (state.showPrivacyStatement) {
-                        PrivacyStatementDialog(onDismissRequest = {
-                            viewModel.privacyStatementAccepted()
-                        })
-                    }
-                    if (state.showFirstRunTips) {
-                        FirstRunDialog(
-                            onAccept = {
-                                viewModel.firstRunTipNoticed()
-                            }, onDeny = {
-                                activity.finish()
-                            })
-                    }
-                    if (state.patchSources.size > 1) {
-                        MultiplePatchDialog(patchSources = state.patchSources, onDismissRequest = {
-                            activity.finish()
-                        })
-                    }
-
-                    if (state.isAndroidVersionTooLow) {
-                        AndroidVersionNotSupportedDialog {
-                            viewModel.androidVersionTooLowAccepted()
-                        }
-                    }
-
-                    Md3ExpPullRefreshIndicator(
-                        state.isLoading,
-                        pullRefreshState,
-                        Modifier.align(Alignment.TopCenter)
+        actions = {
+            Row(modifier = Modifier, verticalAlignment = CenterVertically) {
+                IconButton(onClick = { onShowRebootConfirmation(true) }) {
+                    Icon(
+                        painter = painterResource(id = github.tornaco.android.thanos.icon.remix.R.drawable.ic_remix_restart_fill),
+                        contentDescription = "Reboot"
                     )
                 }
             }
+        },
+        // 首页顶部栏颜色固定，不随上滑滚动变化。
+        fixedTopBarColor = true
+    ) { contentPadding ->
+        val subscribeDialogState = rememberThanoxBottomSheetState()
+        FeatureAccessDialog(subscribeDialogState)
+
+        val pullRefreshState =
+            rememberPullRefreshState(state.isLoading, { viewModel.refresh() })
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(contentPadding)
+                .pullRefresh(pullRefreshState),
+        ) {
+            NavContent(
+                contentPadding = PaddingValues(0.dp),
+                state = state,
+                onFeatureItemClick = {
+                    PrebuiltFeatureLauncher(activity) {}.launch(it.id)
+                },
+                onHeaderClick = {
+                    viewModel.headerClick(activity)
+                },
+                onClearClick = {
+                    PrebuiltFeatureLauncher(activity) {}.launch(PrebuiltFeatureIds.ID_ONE_KEY_CLEAR)
+                },
+                createShortcut = {
+                    PrebuiltFeatureShortcutActivity.ShortcutHelper.addShortcut(
+                        activity,
+                        it
+                    )
+                })
+
+            if (isShowRebootConfirmationDialog) {
+                RestartDeviceConfirmationDialog(onRebootConfirmed = {
+                    onShowRebootConfirmation(false)
+                    viewModel.rebootDevice()
+                }, onDismissRequest = { onShowRebootConfirmation(false) })
+            }
+            if (isShowActiveDialog) {
+                ActiveDialog(onDismissRequest = { onShowActive(false) })
+            }
+            if (isShowFrameworkErrorDialog) {
+                FrameworkErrorDialog(onDismissRequest = { onShowFrameworkError(false) })
+            }
+            if (state.showPrivacyStatement) {
+                PrivacyStatementDialog(onDismissRequest = {
+                    viewModel.privacyStatementAccepted()
+                })
+            }
+            if (state.showFirstRunTips) {
+                FirstRunDialog(
+                    onAccept = { viewModel.firstRunTipNoticed() },
+                    onDeny = { activity.finish() })
+            }
+            if (state.patchSources.size > 1) {
+                MultiplePatchDialog(patchSources = state.patchSources, onDismissRequest = {
+                    activity.finish()
+                })
+            }
+
+            if (state.isAndroidVersionTooLow) {
+                AndroidVersionNotSupportedDialog {
+                    viewModel.androidVersionTooLowAccepted()
+                }
+            }
+
+            Md3ExpPullRefreshIndicator(
+                state.isLoading,
+                pullRefreshState,
+                Modifier.align(Alignment.TopCenter)
+            )
         }
-    )
+    }
 }
 
 @Composable
@@ -362,8 +442,9 @@ private fun NavContent(
             }
         }
 
-        LargeSpacer()
-        LargeSpacer()
+        // 悬浮底栏约占 64dp 高 + 16dp 底部间距，末尾留出对应空间，
+        // 保证最后一行功能入口可完整滚动到可见区，又不产生大片空白。
+        Spacer(modifier = Modifier.height(88.dp))
     }
 }
 

@@ -44,7 +44,11 @@ data class OpItem(
 
 data class OpsState(
     val isLoading: Boolean,
-    val opsItems: List<OpItem>
+    val opsItems: List<OpItem>,
+    val allOpsItems: List<OpItem> = emptyList(),
+    val keyword: String = "",
+    val sortMode: Ops2SortMode = Ops2SortMode.DEFAULT,
+    val sortReversed: Boolean = false
 )
 
 @SuppressLint("StaticFieldLeak")
@@ -92,7 +96,42 @@ class OpsViewModel @Inject constructor(@ApplicationContext private val context: 
                     }
             }
             array.recycle()
-            _state.value = _state.value.copy(opsItems = opItems)
+            _state.value = _state.value.copy(allOpsItems = opItems)
+            applyFilters()
         }
+    }
+
+    fun search(keyword: String) {
+        _state.value = _state.value.copy(keyword = keyword)
+        applyFilters()
+    }
+
+    fun setSortMode(mode: Ops2SortMode) {
+        _state.value = _state.value.copy(sortMode = mode)
+        applyFilters()
+    }
+
+    fun toggleSortReverse() {
+        _state.value = _state.value.copy(sortReversed = !_state.value.sortReversed)
+        applyFilters()
+    }
+
+    private fun applyFilters() {
+        val current = _state.value
+        var items = current.allOpsItems
+        val keyword = current.keyword.trim()
+        if (keyword.isNotEmpty()) {
+            items = items.filter {
+                it.label.contains(keyword, ignoreCase = true) ||
+                    it.description.contains(keyword, ignoreCase = true)
+            }
+        }
+        if (current.sortMode == Ops2SortMode.NAME) {
+            items = items.sortedBy { it.label.lowercase() }
+        }
+        if (current.sortReversed) {
+            items = items.reversed()
+        }
+        _state.value = current.copy(opsItems = items)
     }
 }

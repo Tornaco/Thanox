@@ -123,218 +123,251 @@
 
     <!--    OPS-->
     <string-array name="module_ops2_app_ops_summaries">
-        <item>""</item>
-        <item>""</item>
-        <item>""</item>
-        <item>"振动"</item>
-        <item>"读取联系人"</item>
-        <item>"修改联系人"</item>
-        <item>"读取通话记录"</item>
-        <item>"修改通话记录"</item>
-        <item>"读取日历"</item>
-        <item>"修改日历"</item>
-        <item>"WLAN扫描"</item>
-        <item>"通知"</item>
-        <item>"手机网络扫描"</item>
-        <item>"拨打电话"</item>
-        <item>"读取短信"</item>
-        <item>"编写短信"</item>
-        <item>"接收短信"</item>
-        <item>"接收紧急短信"</item>
-        <item>"接收彩信"</item>
-        <item>"接收 WAP PUSH 消息"</item>
-        <item>"发送短信"</item>
-        <item>"读取 ICC 短信"</item>
-        <item>"写入 ICC 短信"</item>
-        <item>"修改设置"</item>
-        <item>"在最上层显示内容"</item>
-        <item>"访问通知"</item>
-        <item>"相机"</item>
-        <item>"录制音频"</item>
-        <item>"播放音频"</item>
-        <item>"读取剪贴板内容"</item>
-        <item>"修改剪贴板内容"</item>
-        <item>"媒体按钮"</item>
-        <item>"音频焦点"</item>
-        <item>"主音量"</item>
-        <item>"语音音量"</item>
-        <item>"铃声音量"</item>
-        <item>"媒体音量"</item>
-        <item>"闹钟音量"</item>
-        <item>"通知音量"</item>
-        <item>"蓝牙音量"</item>
-        <item>"保持唤醒状态"</item>
-        <item>"监测位置"</item>
-        <item>"监控高电耗位置信息服务"</item>
-        <item>"获取使用情况统计信息"</item>
-        <item>"将麦克风静音或取消静音"</item>
-        <item>"显示问候语"</item>
-        <item>"投影媒体"</item>
-        <item>"激活 VPN"</item>
-        <item>"写入壁纸"</item>
-        <item>"辅助结构"</item>
-        <item>"辅助屏幕截图"</item>
-        <item>"读取手机状态"</item>
-        <item>"添加语音邮件"</item>
-        <item>"使用 SIP"</item>
-        <item>"处理拨出电话"</item>
-        <item>"指纹"</item>
-        <item>"身体传感器"</item>
-        <item>"读取小区广播"</item>
-        <item>"模拟位置"</item>
-        <item>"读取存储空间"</item>
-        <item>"写入存储空间"</item>
-        <item>"开启屏幕"</item>
-        <item>"获取帐号"</item>
-        <item>"在后台运行"</item>
-        <item>"无障碍功能音量"</item>
-
-        <item>Read phone number</item>
-        <item>请求安装应用</item>
-        <item>Picture in picture</item>
-        <item>Instant app start foreground</item>
-        <item>Answer incoming phone calls</item>
-        <item>在后台运行任务</item>
-        <item>更改Wifi连接状态</item>
-        <item>Request package deletion through package installer</item>
-        <item>Bind an accessibility service</item>
-        <item>Continue handover of a call from another app</item>
-        <item>Create and Manage IPsec Tunnels</item>
-        <item>Any app start foreground service</item>
-        <item>Blue tooth scan</item>
-
-        <item>Use the BiometricPrompt/BiometricManager APIs</item>
-        <item>Physical activity recognition</item>
-        <item>Financial app sms read</item>
-        <item>Read media of audio type</item>
-        <item>Write media of audio type</item>
-        <item>Read media of video type</item>
-        <item>Write media of video type</item>
-        <item>Read media of image type</item>
-        <item>Write media of image type</item>
-        <item>Has a legacy (non-isolated) view of storage</item>
-        <item>使用辅助功能</item>
-        <item>读取设备信息(IMEI / MEID, IMSI, SIM / Build serial)</item>
-
-        <item>Access media location</item>
-        <item>Query all packages</item>
-        <item>Access all external storage</item>
-        <item>Interact across profiles</item>
-        <item>Active platform VPN</item>
-        <item>Loader usage stats</item>
-        <item>Placeholder</item>
-        <item>Auto revoke permissions if unused</item>
-        <item>Auto revoke managed by installer</item>
-        <!--        99-->
-        <item>No isolated storage</item>
-
-
+        <item>通过 WLAN 或移动网络获取大致位置</item>
+        <item>获取 GPS 等精确位置信息</item>
+        <item>启动 GPS 接收位置信号</item>
+        <item>让设备振动提醒</item>
+        <item>查看通讯录中的联系人信息</item>
+        <item>添加、修改或删除联系人</item>
+        <item>查看来电和去电记录</item>
+        <item>添加、修改或删除通话记录</item>
+        <item>查看日历中的日程安排</item>
+        <item>添加、修改或删除日程</item>
+        <item>扫描附近 WLAN 网络以辅助定位</item>
+        <item>在状态栏显示通知</item>
+        <item>读取周边基站信息用于定位</item>
+        <item>直接发起电话呼叫</item>
+        <item>查看收到的短信内容</item>
+        <item>新建或修改短信内容</item>
+        <item>接收并处理新短信</item>
+        <item>接收紧急预警短信</item>
+        <item>接收图片或多媒体短信</item>
+        <item>接收运营商下发的 WAP 推送</item>
+        <item>发送短信或彩信</item>
+        <item>读取 SIM 卡中保存的短信</item>
+        <item>向 SIM 卡写入或删除短信</item>
+        <item>更改系统设置项，如亮度、音量</item>
+        <item>在其他应用上层显示内容</item>
+        <item>查看其他应用的通知内容</item>
+        <item>使用相机拍摄照片或录制视频</item>
+        <item>使用麦克风录制声音</item>
+        <item>通过扬声器或耳机播放声音</item>
+        <item>读取复制的文本或内容</item>
+        <item>向剪贴板写入内容</item>
+        <item>接收耳机或设备上的媒体键操作</item>
+        <item>申请独占音频播放，暂停其他应用声音</item>
+        <item>修改系统总音量</item>
+        <item>修改通话语音音量</item>
+        <item>修改来电铃声音量</item>
+        <item>修改音乐、视频音量</item>
+        <item>修改闹钟音量</item>
+        <item>修改通知提示音音量</item>
+        <item>修改蓝牙设备音量</item>
+        <item>阻止设备进入休眠</item>
+        <item>在后台持续监测位置变化</item>
+        <item>使用高耗电方式持续获取位置</item>
+        <item>查看各应用使用时长与频率</item>
+        <item>将系统麦克风静音或恢复</item>
+        <item>弹出短暂提示消息</item>
+        <item>捕获或投射屏幕内容与声音</item>
+        <item>无需用户操作即可激活 VPN</item>
+        <item>设置桌面或锁屏壁纸</item>
+        <item>允许智能助手读取当前屏幕的界面结构</item>
+        <item>允许智能助手获取屏幕截图</item>
+        <item>读取号码、IMEI、网络与通话状态</item>
+        <item>向语音信箱写入留言</item>
+        <item>通过 VoIP 或 Wi-Fi 拨打网络电话</item>
+        <item>查看或修改拨出的电话号码</item>
+        <item>调用指纹识别进行验证</item>
+        <item>读取心率等身体传感器数据</item>
+        <item>查看运营商下发的小区广播消息</item>
+        <item>向系统提供虚假定位信息</item>
+        <item>读取照片、文档等外部存储文件</item>
+        <item>写入或删除外部存储文件</item>
+        <item>自动唤醒并点亮屏幕</item>
+        <item>读取设备上已登录的账号信息</item>
+        <item>在后台持续运行</item>
+        <item>调整无障碍音频音量</item>
+        <item>读取本机电话号码</item>
+        <item>请求安装其他应用</item>
+        <item>以悬浮小窗口显示内容</item>
+        <item>允许即时应用启动前台服务</item>
+        <item>直接接听来电</item>
+        <item>在后台执行定时任务和作业</item>
+        <item>开启、关闭或切换 WLAN 连接</item>
+        <item>请求移除其他应用</item>
+        <item>连接无障碍服务以辅助操作屏幕</item>
+        <item>继续由其他应用转接的通话</item>
+        <item>创建和管理 IPsec 加密隧道</item>
+        <item>启动带常驻通知的前台服务</item>
+        <item>搜索附近的蓝牙设备</item>
+        <item>调用指纹或面容进行身份验证</item>
+        <item>识别步行、跑步、骑行等活动</item>
+        <item>读取银行或支付类短信</item>
+        <item>读取设备中的音乐与录音</item>
+        <item>修改或删除音乐与录音</item>
+        <item>读取设备中的视频</item>
+        <item>修改或删除视频</item>
+        <item>读取设备中的照片与图片</item>
+        <item>修改或删除照片与图片</item>
+        <item>以兼容模式访问全部存储空间</item>
+        <item>读取屏幕内容并辅助操作设备</item>
+        <item>读取 IMEI、MEID、IMSI、SIM 或序列号</item>
+        <item>读取照片或视频中记录的拍摄地点</item>
+        <item>获取设备上已安装应用的完整列表</item>
+        <item>访问外部存储中的所有文件</item>
+        <item>在工作资料与个人空间之间交互</item>
+        <item>为系统设置或激活 VPN 配置</item>
+        <item>查看增量安装相关的使用日志</item>
+        <item>系统保留项，已不再使用</item>
+        <item>长期未使用时自动撤销该权限</item>
+        <item>允许应用安装来源管理自动回收</item>
+        <item>以非隔离方式访问应用数据</item>
+        <item>在通话过程中使用麦克风</item>
+        <item>在通话过程中使用摄像头</item>
+        <item>在后台监听语音唤醒词</item>
+        <item>控制或挂断当前通话</item>
+        <item>创建、查看或删除账号登录凭据</item>
+        <item>结合设备识别码使用 SIM 卡验证身份</item>
+        <item>录制其他应用播放的声音</item>
+        <item>在指定时间精确触发闹钟或提醒</item>
+        <item>使用 GPS 等高精度定位来源</item>
+        <item>使用网络等低功耗定位来源</item>
+        <item>修改或删除照片、视频和音频</item>
+        <item>连接已配对的蓝牙设备</item>
+        <item>使用 UWB 精确测量距离与方向</item>
+        <item>读取系统的活动与运动识别数据</item>
+        <item>向外广播蓝牙信号以便被其他设备发现</item>
+        <item>录制通话中对方的声音</item>
+        <item>发现并连接附近的 Wi-Fi 直连设备</item>
+        <item>建立系统级 VPN 服务连接</item>
+        <item>代表用户配置系统 VPN</item>
+        <item>读取受系统保护的设置项</item>
+        <item>监听环境声音以触发特定功能</item>
     </string-array>
 
     <string-array name="module_ops2_app_ops_labels">
-        <item>"粗略位置"</item>
-        <item>"精确位置"</item>
-        <item>"GPS"</item>
-        <item>"振动"</item>
-        <item>"读取联系人"</item>
-        <item>"修改联系人"</item>
-        <item>"读取通话记录"</item>
-        <item>"修改通话记录"</item>
-        <item>"读取日历"</item>
-        <item>"修改日历"</item>
-        <item>"位置"</item>
-        <item>"发布通知"</item>
-        <item>"位置"</item>
-        <item>"拨打电话"</item>
-        <item>"读取短信/彩信"</item>
-        <item>"编写短信/彩信"</item>
-        <item>"接收短信/彩信"</item>
-        <item>"接收短信/彩信"</item>
-        <item>"接收短信/彩信"</item>
-        <item>"接收短信/彩信"</item>
-        <item>"发送短信/彩信"</item>
-        <item>"读取短信/彩信"</item>
-        <item>"编写短信/彩信"</item>
-        <item>"修改设置"</item>
-        <item>"在最上层显示内容"</item>
-        <item>"访问通知"</item>
-        <item>"相机"</item>
-        <item>"录制音频"</item>
-        <item>"播放音频"</item>
-        <item>"读取剪贴板内容"</item>
-        <item>"修改剪贴板内容"</item>
-        <item>"媒体按钮"</item>
-        <item>"音频焦点"</item>
-        <item>"主音量"</item>
-        <item>"语音音量"</item>
-        <item>"铃声音量"</item>
-        <item>"媒体音量"</item>
-        <item>"闹钟音量"</item>
-        <item>"通知音量"</item>
-        <item>"蓝牙音量"</item>
-        <item>"保持唤醒状态"</item>
-        <item>"位置"</item>
-        <item>"位置信息"</item>
-        <item>"获取使用情况统计信息"</item>
-        <item>"将麦克风静音或取消静音"</item>
-        <item>"显示问候语"</item>
-        <item>"投影媒体"</item>
-        <item>"激活 VPN"</item>
-        <item>"写入壁纸"</item>
-        <item>"辅助结构"</item>
-        <item>"辅助屏幕截图"</item>
-        <item>"读取手机状态"</item>
-        <item>"添加语音邮件"</item>
-        <item>"使用 SIP"</item>
-        <item>"处理拨出电话"</item>
-        <item>"指纹"</item>
-        <item>"身体传感器"</item>
-        <item>"读取小区广播"</item>
-        <item>"模拟位置"</item>
-        <item>"读取存储空间"</item>
-        <item>"写入存储空间"</item>
-        <item>"开启屏幕"</item>
-        <item>"获取帐号"</item>
-        <item>"在后台运行"</item>
-        <item>"无障碍功能音量"</item>
-        <item>Read phone number</item>
+        <item>粗略位置</item>
+        <item>精确位置</item>
+        <item>GPS 定位</item>
+        <item>振动</item>
+        <item>读取联系人</item>
+        <item>修改联系人</item>
+        <item>读取通话记录</item>
+        <item>修改通话记录</item>
+        <item>读取日历</item>
+        <item>修改日历</item>
+        <item>WLAN 扫描</item>
+        <item>发送通知</item>
+        <item>获取附近基站信息</item>
+        <item>拨打电话</item>
+        <item>读取短信</item>
+        <item>编写短信</item>
+        <item>接收短信</item>
+        <item>接收紧急短信</item>
+        <item>接收彩信</item>
+        <item>接收 WAP 推送消息</item>
+        <item>发送短信</item>
+        <item>读取 SIM 卡短信</item>
+        <item>写入 SIM 卡短信</item>
+        <item>修改系统设置</item>
+        <item>悬浮窗</item>
+        <item>读取通知</item>
+        <item>相机</item>
+        <item>录音</item>
+        <item>播放音频</item>
+        <item>读取剪贴板</item>
+        <item>修改剪贴板</item>
+        <item>响应媒体按键</item>
+        <item>音频焦点</item>
+        <item>调整主音量</item>
+        <item>调整通话音量</item>
+        <item>调整铃声音量</item>
+        <item>调整媒体音量</item>
+        <item>调整闹钟音量</item>
+        <item>调整通知音量</item>
+        <item>调整蓝牙音量</item>
+        <item>保持屏幕常亮</item>
+        <item>持续获取位置</item>
+        <item>高精度持续定位</item>
+        <item>读取应用使用情况</item>
+        <item>麦克风静音</item>
+        <item>显示悬浮提示</item>
+        <item>投屏与录制屏幕</item>
+        <item>建立 VPN 连接</item>
+        <item>更换壁纸</item>
+        <item>向助手提供界面信息</item>
+        <item>向助手提供截图</item>
+        <item>读取手机状态</item>
+        <item>添加语音信箱</item>
+        <item>使用网络电话</item>
+        <item>拦截拨出电话</item>
+        <item>使用指纹</item>
+        <item>读取健康传感器</item>
+        <item>读取小区广播</item>
+        <item>模拟位置</item>
+        <item>读取存储文件</item>
+        <item>修改存储文件</item>
+        <item>点亮屏幕</item>
+        <item>获取账号列表</item>
+        <item>后台运行</item>
+        <item>无障碍音量</item>
+        <item>读取电话号码</item>
         <item>安装应用</item>
-        <item>Picture in picture</item>
-        <item>Instant app start foreground</item>
-        <item>Answer incoming phone calls</item>
-        <item>在后台运行任务</item>
-        <item>更改Wifi连接状态</item>
-        <item>Request package deletion through package installer</item>
-        <item>Bind an accessibility service</item>
-        <item>Continue handover of a call from another app</item>
-        <item>Create and Manage IPsec Tunnels</item>
-        <item>Any app start foreground service</item>
-        <item>Blue tooth scan</item>
-
-        <item>Use BiometricPrompt</item>
-        <item>Physical activity recognition</item>
-        <item>Financial app sms read</item>
-        <item>Read media of audio type</item>
-        <item>Write media of audio type</item>
-        <item>Read media of video type</item>
-        <item>Write media of video type</item>
-        <item>Read media of image type</item>
-        <item>Write media of image type</item>
-        <item>Has a legacy view of storage</item>
-        <item>使用辅助功能</item>
-        <item>读取设备信息</item>
-
-        <item>Access media location</item>
-        <item>Query all packages</item>
-        <item>Access all external storage</item>
-        <item>Interact across profiles</item>
-        <item>Active platform VPN</item>
-        <item>Loader usage stats</item>
-        <item>Placeholder</item>
-        <item>Auto revoke permissions if unused</item>
-        <item>Auto revoke managed by installer</item>
-        <!--        99-->
-        <item>No isolated storage</item>
+        <item>画中画</item>
+        <item>即时应用前台服务</item>
+        <item>接听电话</item>
+        <item>后台运行任务</item>
+        <item>更改 Wi-Fi 状态</item>
+        <item>卸载应用</item>
+        <item>绑定无障碍服务</item>
+        <item>接续其他应用的通话</item>
+        <item>管理 IPsec VPN</item>
+        <item>启动前台服务</item>
+        <item>扫描蓝牙设备</item>
+        <item>生物识别</item>
+        <item>识别运动状态</item>
+        <item>读取金融短信</item>
+        <item>读取音频文件</item>
+        <item>修改音频文件</item>
+        <item>读取视频文件</item>
+        <item>修改视频文件</item>
+        <item>读取图片文件</item>
+        <item>修改图片文件</item>
+        <item>旧版存储访问</item>
+        <item>使用无障碍功能</item>
+        <item>读取设备识别码</item>
+        <item>读取照片位置</item>
+        <item>查询所有应用</item>
+        <item>管理全部文件</item>
+        <item>跨资料交互</item>
+        <item>配置系统 VPN</item>
+        <item>读取安装日志</item>
+        <item>已废弃权限</item>
+        <item>自动回收闲置权限</item>
+        <item>由安装来源管理回收</item>
+        <item>非隔离存储</item>
+        <item>通话麦克风</item>
+        <item>通话摄像头</item>
+        <item>语音唤醒</item>
+        <item>管理进行中的通话</item>
+        <item>管理登录凭据</item>
+        <item>SIM 卡身份认证</item>
+        <item>录制音频输出</item>
+        <item>设置精确闹钟</item>
+        <item>精确位置来源</item>
+        <item>粗略位置来源</item>
+        <item>管理媒体文件</item>
+        <item>连接蓝牙设备</item>
+        <item>超宽带测距</item>
+        <item>运动状态来源</item>
+        <item>蓝牙广播</item>
+        <item>录制来电音频</item>
+        <item>连接附近 Wi-Fi 设备</item>
+        <item>创建 VPN 服务</item>
+        <item>管理 VPN 配置</item>
+        <item>访问受限设置</item>
+        <item>环境触发音频</item>
     </string-array>
 
     <string name="module_ops2_ops_list_title">所有权限</string>
@@ -1588,5 +1621,17 @@
     <string name="settings_ui_feature_icon_shape">首页图标形状</string>
     <string name="settings_ui_feature_icon_shape_circle">圆形</string>
     <string name="settings_ui_feature_icon_shape_rounded_square">圆角矩形</string>
+    <string name="ops2_filter_all">全部</string>
+    <string name="ops2_filter_allowed">已允许</string>
+    <string name="ops2_filter_ask">询问 / 未设置</string>
+    <string name="ops2_filter_denied">已拒绝</string>
+    <string name="ops2_filter_ignored">已忽略</string>
+    <string name="ops2_sort_default">默认</string>
+    <string name="ops2_sort_name">按名称</string>
+    <string name="ops2_sort_state">按状态</string>
+    <string name="ops2_sort_reverse">倒序</string>
+    <string name="ops2_search">搜索</string>
+    <string name="ops2_result_count">共 %1$d 项</string>
+    <string name="ops2_no_result">没有匹配的结果</string>
 
 </resources>

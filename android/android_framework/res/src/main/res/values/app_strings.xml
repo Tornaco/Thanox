@@ -136,210 +136,251 @@
     </string-array>
 
     <string-array name="module_ops2_app_ops_summaries">
-        <item>""</item>
-        <item>""</item>
-        <item>""</item>
-        <item>"Vibration"</item>
-        <item>"Read Contacts"</item>
-        <item>"Modify Contacts"</item>
-        <item>"Read Call Logs"</item>
-        <item>"Modify Call Logs"</item>
-        <item>"Read Calendar"</item>
-        <item>"Modify Calendar"</item>
-        <item>"WLAN Scan"</item>
-        <item>"Notifications"</item>
-        <item>"Mobile Network Scan"</item>
-        <item>"Make Phone Calls"</item>
-        <item>"Read SMS"</item>
-        <item>"Write SMS"</item>
-        <item>"Receive SMS"</item>
-        <item>"Receive Emergency SMS"</item>
-        <item>"Receive MMS"</item>
-        <item>"Receive WAP PUSH Messages"</item>
-        <item>"Send SMS"</item>
-        <item>"Read ICC SMS"</item>
-        <item>"Write ICC SMS"</item>
-        <item>"Modify Settings"</item>
-        <item>"Display on Top"</item>
-        <item>"Access Notifications"</item>
-        <item>"Camera"</item>
-        <item>"Record Audio"</item>
-        <item>"Play Audio"</item>
-        <item>"Read Clipboard Content"</item>
-        <item>"Modify Clipboard Content"</item>
-        <item>"Media Buttons"</item>
-        <item>"Audio Focus"</item>
-        <item>"Master Volume"</item>
-        <item>"Voice Volume"</item>
-        <item>"Ringtone Volume"</item>
-        <item>"Media Volume"</item>
-        <item>"Alarm Volume"</item>
-        <item>"Notification Volume"</item>
-        <item>"Bluetooth Volume"</item>
-        <item>"Keep Awake"</item>
-        <item>"Monitor Location"</item>
-        <item>"Monitor High-Power Location Services"</item>
-        <item>"Get Usage Stats"</item>
-        <item>"Mute or Unmute Microphone"</item>
-        <item>"Display Greeting"</item>
-        <item>"Project Media"</item>
-        <item>"Activate VPN"</item>
-        <item>"Write Wallpaper"</item>
-        <item>"Assist Structure"</item>
-        <item>"Assist Screenshot"</item>
-        <item>"Read Phone State"</item>
-        <item>"Add Voicemail"</item>
-        <item>"Use SIP"</item>
-        <item>"Handle Outgoing Calls"</item>
-        <item>"Fingerprint"</item>
-        <item>"Body Sensors"</item>
-        <item>"Read Cell Broadcasts"</item>
-        <item>"Mock Location"</item>
-        <item>"Read Storage"</item>
-        <item>"Write Storage"</item>
-        <item>"Turn On Screen"</item>
-        <item>"Get Accounts"</item>
-        <item>"Run in Background"</item>
-        <item>"Accessibility Volume"</item>
-
-        <item>Read phone number</item>
-        <item>Request to install applications</item>
-        <item>Picture in picture</item>
-        <item>Instant app start foreground</item>
+        <item>Get approximate location from Wi-Fi or mobile networks</item>
+        <item>Get accurate location from GPS and Wi-Fi</item>
+        <item>Use the GPS receiver for location</item>
+        <item>Make the device vibrate</item>
+        <item>Read contact information</item>
+        <item>Add, edit, or delete contacts</item>
+        <item>View call history</item>
+        <item>Add, edit, or delete call history</item>
+        <item>View calendar events</item>
+        <item>Add, edit, or delete calendar events</item>
+        <item>Scan nearby Wi-Fi networks</item>
+        <item>Show notifications in the status bar</item>
+        <item>Read neighboring cell tower information</item>
+        <item>Initiate phone calls</item>
+        <item>Read text messages</item>
+        <item>Compose or edit text messages</item>
+        <item>Receive incoming text messages</item>
+        <item>Receive emergency alert messages</item>
+        <item>Receive multimedia messages</item>
+        <item>Receive WAP push messages</item>
+        <item>Send text messages</item>
+        <item>Read messages stored on the SIM card</item>
+        <item>Write or delete messages on the SIM card</item>
+        <item>Change system settings such as brightness or volume</item>
+        <item>Draw content on top of other apps</item>
+        <item>Access notifications from other apps</item>
+        <item>Take photos or record video</item>
+        <item>Record sound with the microphone</item>
+        <item>Play sound through speakers or headphones</item>
+        <item>Read copied content</item>
+        <item>Write content to the clipboard</item>
+        <item>Handle media button presses</item>
+        <item>Request exclusive audio playback</item>
+        <item>Change master volume</item>
+        <item>Change voice call volume</item>
+        <item>Change ringtone volume</item>
+        <item>Change media volume</item>
+        <item>Change alarm volume</item>
+        <item>Change notification volume</item>
+        <item>Change Bluetooth device volume</item>
+        <item>Prevent the device from sleeping</item>
+        <item>Continuously monitor location</item>
+        <item>Continuously monitor location with high power use</item>
+        <item>View app usage statistics</item>
+        <item>Mute or unmute the microphone</item>
+        <item>Display short pop-up messages</item>
+        <item>Capture or project display content and audio</item>
+        <item>Activate a VPN connection without user action</item>
+        <item>Change the home or lock screen wallpaper</item>
+        <item>Provide screen structure to the assistant</item>
+        <item>Provide screenshots to the assistant</item>
+        <item>Read phone number, IMEI, network and call state</item>
+        <item>Add messages to the voicemail inbox</item>
+        <item>Make VoIP calls over the internet</item>
+        <item>Inspect or modify outgoing numbers</item>
+        <item>Use fingerprint authentication</item>
+        <item>Read heart rate and other body sensor data</item>
+        <item>Read cell broadcast messages</item>
+        <item>Inject fake location data</item>
+        <item>Read files on external storage</item>
+        <item>Write or delete files on external storage</item>
+        <item>Wake and turn on the screen</item>
+        <item>Access accounts on the device</item>
+        <item>Run while in the background</item>
+        <item>Change accessibility audio volume</item>
+        <item>Read the device phone number</item>
+        <item>Request installation of other apps</item>
+        <item>Display content in a floating mini window</item>
+        <item>Let instant apps start foreground services</item>
         <item>Answer incoming phone calls</item>
-        <item>Run tasks in the background</item>
-        <item>Change Wifi connection state</item>
-        <item>Request package deletion through package installer</item>
-        <item>Bind an accessibility service</item>
-        <item>Continue handover of a call from another app</item>
-        <item>Create and manage IPsec tunnels</item>
-        <item>Any app start foreground service</item>
-        <item>Bluetooth scan</item>
-        <item>Use the BiometricPrompt/BiometricManager APIs</item>
-        <item>Physical activity recognition</item>
-        <item>Financial app SMS read</item>
-        <item>Read media of audio type</item>
-        <item>Write media of audio type</item>
-        <item>Read media of video type</item>
-        <item>Write media of video type</item>
-        <item>Read media of image type</item>
-        <item>Write media of image type</item>
-        <item>Has a legacy (non-isolated) view of storage</item>
-        <item>Use accessibility features</item>
-        <item>Read device information (IMEI/MEID, IMSI, SIM/Build serial)</item>
-        <item>Access media location</item>
-        <item>Query all packages</item>
-        <item>Access all external storage</item>
-        <item>Interact across profiles</item>
-        <item>Activate platform VPN</item>
-        <item>Loader usage stats</item>
-        <item>Placeholder</item>
-        <item>Auto revoke permissions if unused</item>
-        <item>Auto revoke managed by installer</item>
-        <item>No isolated storage</item>
+        <item>Run scheduled jobs in the background</item>
+        <item>Turn Wi-Fi on or off, or change connections</item>
+        <item>Request removal of other apps</item>
+        <item>Connect an accessibility service</item>
+        <item>Continue a call handed over from another app</item>
+        <item>Create and manage IPsec VPN tunnels</item>
+        <item>Start services with a persistent notification</item>
+        <item>Scan for nearby Bluetooth devices</item>
+        <item>Use fingerprint or face authentication</item>
+        <item>Detect walking, running, or other physical activity</item>
+        <item>Read banking and payment messages</item>
+        <item>Read music and recordings on the device</item>
+        <item>Modify or delete music and recordings</item>
+        <item>Read videos on the device</item>
+        <item>Modify or delete videos</item>
+        <item>Read photos and images on the device</item>
+        <item>Modify or delete photos and images</item>
+        <item>Access storage using the legacy non-isolated view</item>
+        <item>Read screen content and assist with interaction</item>
+        <item>Read IMEI, MEID, IMSI, SIM or serial number</item>
+        <item>Read location embedded in photos and videos</item>
+        <item>See the full list of installed apps</item>
+        <item>Manage all files on external storage</item>
+        <item>Interact across work and personal profiles</item>
+        <item>Set up or activate a platform VPN</item>
+        <item>Read usage logs for incremental installs</item>
+        <item>Reserved system slot, no longer used</item>
+        <item>Automatically revoke permissions when an app is unused</item>
+        <item>Let the app installer manage auto-revocation</item>
+        <item>Access storage without isolation</item>
+        <item>Use the microphone during phone calls</item>
+        <item>Use the camera during phone calls</item>
+        <item>Listen for voice wake words in the background</item>
+        <item>Control or end active phone calls</item>
+        <item>Create, view, or delete sign-in credentials</item>
+        <item>Authenticate using the SIM card and device identifier</item>
+        <item>Record audio played by other apps</item>
+        <item>Schedule alarms to go off at an exact time</item>
+        <item>Use high-accuracy location sources</item>
+        <item>Use low-power location sources</item>
+        <item>Modify or delete photos, videos, and audio</item>
+        <item>Connect to paired Bluetooth devices</item>
+        <item>Measure distance and direction with ultra-wideband</item>
+        <item>Read system activity recognition data</item>
+        <item>Broadcast Bluetooth signals to nearby devices</item>
+        <item>Record the other side of phone calls</item>
+        <item>Discover and connect to nearby Wi-Fi devices</item>
+        <item>Create a system VPN service connection</item>
+        <item>Configure system VPN on behalf of the user</item>
+        <item>Read system-protected settings</item>
+        <item>Listen to ambient audio to trigger actions</item>
     </string-array>
 
     <string-array name="module_ops2_app_ops_labels">
-        <item>"Coarse Location"</item>
-        <item>"Precise Location"</item>
-        <item>"GPS"</item>
-        <item>"Vibration"</item>
-        <item>"Read Contacts"</item>
-        <item>"Modify Contacts"</item>
-        <item>"Read Call Logs"</item>
-        <item>"Modify Call Logs"</item>
-        <item>"Read Calendar"</item>
-        <item>"Modify Calendar"</item>
-        <item>"Location"</item>
-        <item>"Post Notifications"</item>
-        <item>"Location"</item>
-        <item>"Make Phone Calls"</item>
-        <item>"Read SMS/MMS"</item>
-        <item>"Write SMS/MMS"</item>
-        <item>"Receive SMS/MMS"</item>
-        <item>"Receive SMS/MMS"</item>
-        <item>"Receive SMS/MMS"</item>
-        <item>"Receive SMS/MMS"</item>
-        <item>"Send SMS/MMS"</item>
-        <item>"Read SMS/MMS"</item>
-        <item>"Write SMS/MMS"</item>
-        <item>"Modify Settings"</item>
-        <item>"Display on Top"</item>
-        <item>"Access Notifications"</item>
-        <item>"Camera"</item>
-        <item>"Record Audio"</item>
-        <item>"Play Audio"</item>
-        <item>"Read Clipboard Content"</item>
-        <item>"Modify Clipboard Content"</item>
-        <item>"Media Buttons"</item>
-        <item>"Audio Focus"</item>
-        <item>"Master Volume"</item>
-        <item>"Voice Volume"</item>
-        <item>"Ringtone Volume"</item>
-        <item>"Media Volume"</item>
-        <item>"Alarm Volume"</item>
-        <item>"Notification Volume"</item>
-        <item>"Bluetooth Volume"</item>
-        <item>"Keep Awake"</item>
-        <item>"Location"</item>
-        <item>"Location Information"</item>
-        <item>"Get Usage Stats"</item>
-        <item>"Mute or Unmute Microphone"</item>
-        <item>"Display Greeting"</item>
-        <item>"Project Media"</item>
-        <item>"Activate VPN"</item>
-        <item>"Write Wallpaper"</item>
-        <item>"Assist Structure"</item>
-        <item>"Assist Screenshot"</item>
-        <item>"Read Phone State"</item>
-        <item>"Add Voicemail"</item>
-        <item>"Use SIP"</item>
-        <item>"Handle Outgoing Calls"</item>
-        <item>"Fingerprint"</item>
-        <item>"Body Sensors"</item>
-        <item>"Read Cell Broadcasts"</item>
-        <item>"Mock Location"</item>
-        <item>"Read Storage"</item>
-        <item>"Write Storage"</item>
-        <item>"Turn On Screen"</item>
-        <item>"Get Accounts"</item>
-        <item>"Run in Background"</item>
-        <item>"Accessibility Volume"</item>
+        <item>Approximate location</item>
+        <item>Precise location</item>
+        <item>GPS</item>
+        <item>Vibration</item>
+        <item>Read contacts</item>
+        <item>Modify contacts</item>
+        <item>Read call logs</item>
+        <item>Modify call logs</item>
+        <item>Read calendar</item>
+        <item>Modify calendar</item>
+        <item>Wi-Fi scan</item>
+        <item>Post notifications</item>
+        <item>Nearby cell info</item>
+        <item>Make phone calls</item>
+        <item>Read SMS</item>
+        <item>Write SMS</item>
+        <item>Receive SMS</item>
+        <item>Receive emergency SMS</item>
+        <item>Receive MMS</item>
+        <item>Receive WAP push</item>
+        <item>Send SMS</item>
+        <item>Read SIM messages</item>
+        <item>Write SIM messages</item>
+        <item>Modify system settings</item>
+        <item>Display over other apps</item>
+        <item>Read notifications</item>
+        <item>Camera</item>
+        <item>Record audio</item>
+        <item>Play audio</item>
+        <item>Read clipboard</item>
+        <item>Modify clipboard</item>
+        <item>Media buttons</item>
+        <item>Audio focus</item>
+        <item>Master volume</item>
+        <item>Voice volume</item>
+        <item>Ringtone volume</item>
+        <item>Media volume</item>
+        <item>Alarm volume</item>
+        <item>Notification volume</item>
+        <item>Bluetooth volume</item>
+        <item>Keep screen awake</item>
+        <item>Monitor location</item>
+        <item>High-power location</item>
+        <item>App usage stats</item>
+        <item>Mute microphone</item>
+        <item>Show toast</item>
+        <item>Cast or record screen</item>
+        <item>Activate VPN</item>
+        <item>Set wallpaper</item>
+        <item>Assist screen content</item>
+        <item>Assist screenshot</item>
+        <item>Read phone state</item>
+        <item>Add voicemail</item>
+        <item>Use SIP</item>
+        <item>Intercept outgoing calls</item>
+        <item>Fingerprint</item>
+        <item>Body sensors</item>
+        <item>Read cell broadcasts</item>
+        <item>Mock location</item>
+        <item>Read storage</item>
+        <item>Modify storage</item>
+        <item>Turn on screen</item>
+        <item>Get accounts</item>
+        <item>Run in background</item>
+        <item>Accessibility volume</item>
         <item>Read phone number</item>
-        <item>Install applications</item>
-        <item>Picture in picture</item>
-        <item>Instant app start foreground</item>
-        <item>Answer incoming phone calls</item>
-        <item>Run tasks in the background</item>
-        <item>Change Wifi connection state</item>
-        <item>Request package deletion through package installer</item>
-        <item>Bind an accessibility service</item>
-        <item>Continue handover of a call from another app</item>
-        <item>Create and Manage IPsec Tunnels</item>
-        <item>Any app start foreground service</item>
+        <item>Install apps</item>
+        <item>Picture-in-picture</item>
+        <item>Instant app foreground service</item>
+        <item>Answer calls</item>
+        <item>Background tasks</item>
+        <item>Change Wi-Fi state</item>
+        <item>Uninstall apps</item>
+        <item>Bind accessibility service</item>
+        <item>Continue call handover</item>
+        <item>Manage IPsec tunnels</item>
+        <item>Start foreground service</item>
         <item>Bluetooth scan</item>
-        <item>Use BiometricPrompt</item>
-        <item>Physical activity recognition</item>
-        <item>Financial app SMS read</item>
-        <item>Read media of audio type</item>
-        <item>Write media of audio type</item>
-        <item>Read media of video type</item>
-        <item>Write media of video type</item>
-        <item>Read media of image type</item>
-        <item>Write media of image type</item>
-        <item>Has a legacy view of storage</item>
+        <item>Biometric authentication</item>
+        <item>Activity recognition</item>
+        <item>Read financial SMS</item>
+        <item>Read audio files</item>
+        <item>Modify audio files</item>
+        <item>Read video files</item>
+        <item>Modify video files</item>
+        <item>Read image files</item>
+        <item>Modify image files</item>
+        <item>Legacy storage access</item>
         <item>Use accessibility features</item>
-        <item>Read device information</item>
-        <item>Access media location</item>
-        <item>Query all packages</item>
-        <item>Access all external storage</item>
-        <item>Interact across profiles</item>
-        <item>Activate platform VPN</item>
-        <item>Loader usage stats</item>
-        <item>Placeholder</item>
-        <item>Auto revoke permissions if unused</item>
-        <item>Auto revoke managed by installer</item>
-        <item>No isolated storage</item>
+        <item>Read device identifiers</item>
+        <item>Read photo location</item>
+        <item>Query all apps</item>
+        <item>All files access</item>
+        <item>Cross-profile interaction</item>
+        <item>Configure system VPN</item>
+        <item>Read installer logs</item>
+        <item>Deprecated</item>
+        <item>Auto-revoke unused permissions</item>
+        <item>Installer-managed auto-revoke</item>
+        <item>Non-isolated storage</item>
+        <item>Call microphone</item>
+        <item>Call camera</item>
+        <item>Voice hotword</item>
+        <item>Manage ongoing calls</item>
+        <item>Manage credentials</item>
+        <item>SIM authentication</item>
+        <item>Record audio output</item>
+        <item>Exact alarms</item>
+        <item>Precise location source</item>
+        <item>Approximate location source</item>
+        <item>Manage media</item>
+        <item>Connect Bluetooth devices</item>
+        <item>UWB ranging</item>
+        <item>Activity recognition source</item>
+        <item>Bluetooth advertise</item>
+        <item>Record incoming call audio</item>
+        <item>Nearby Wi-Fi devices</item>
+        <item>Establish VPN service</item>
+        <item>Manage VPN configuration</item>
+        <item>Access restricted settings</item>
+        <item>Ambient trigger audio</item>
     </string-array>
 
     <string name="module_ops2_ops_list_title">All Permissions</string>
@@ -1626,5 +1667,17 @@ If you are already a paid user of Thanox or Thanox Pro, you do not need to subsc
     <string name="settings_ui_feature_icon_shape">Home icon shape</string>
     <string name="settings_ui_feature_icon_shape_circle">Circle</string>
     <string name="settings_ui_feature_icon_shape_rounded_square">Rounded square</string>
+    <string name="ops2_filter_all">All</string>
+    <string name="ops2_filter_allowed">Allowed</string>
+    <string name="ops2_filter_ask">Ask / Not set</string>
+    <string name="ops2_filter_denied">Denied</string>
+    <string name="ops2_filter_ignored">Ignored</string>
+    <string name="ops2_sort_default">Default</string>
+    <string name="ops2_sort_name">By name</string>
+    <string name="ops2_sort_state">By state</string>
+    <string name="ops2_sort_reverse">Reverse</string>
+    <string name="ops2_search">Search</string>
+    <string name="ops2_result_count">%1$d items</string>
+    <string name="ops2_no_result">No matching results</string>
 
 </resources>

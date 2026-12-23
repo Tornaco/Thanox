@@ -15,6 +15,9 @@ import github.tornaco.android.thanos.core.ops.PermState
 import github.tornaco.android.thanos.core.pm.AppInfo
 import github.tornaco.android.thanos.core.pm.Pkg
 import github.tornaco.android.thanos.core.util.PkgUtils
+import github.tornaco.thanos.android.ops2.byop.Ops2SortMode
+import github.tornaco.thanos.android.ops2.byop.Ops2StateFilter
+import github.tornaco.thanos.android.ops2.byop.matchesOps2Filter
 import github.tornaco.thanos.android.ops2.byop.opLabel
 import github.tornaco.thanos.android.ops2.byop.opSummary
 import kotlinx.coroutines.Dispatchers
@@ -34,7 +37,12 @@ data class OpItem(
 
 data class OpsState(
     val isLoading: Boolean,
-    val opsItems: List<OpItem>
+    val opsItems: List<OpItem>,
+    val allOpsItems: List<OpItem> = emptyList(),
+    val keyword: String = "",
+    val stateFilter: Ops2StateFilter = Ops2StateFilter.ALL,
+    val sortMode: Ops2SortMode = Ops2SortMode.DEFAULT,
+    val sortReversed: Boolean = false
 )
 
 @SuppressLint("StaticFieldLeak")
@@ -98,12 +106,55 @@ class AppOpsListViewModel @Inject constructor(@ApplicationContext private val co
                     }
             }
             array.recycle()
-            _state.value = _state.value.copy(opsItems = opItems, isLoading = false)
+            _state.value = _state.value.copy(allOpsItems = opItems, isLoading = false)
+            applyFilters()
         }
     }
 
     fun setMode(appInfo: AppInfo, code: Int, mode: PermState) {
         opsManager.setMode(code, Pkg.fromAppInfo(appInfo), mode.name)
         refresh(appInfo)
+    }
+
+    fun search(keyword: String) {
+        _state.value = _state.value.copy(keyword = keyword)
+        applyFilters()
+    }
+
+    fun setStateFilter(filter: Ops2StateFilter) {
+        _state.value = _state.value.copy(stateFilter = filter)
+        applyFilters()
+    }
+
+    fun setSortMode(mode: Ops2SortMode) {
+        _state.value = _state.value.copy(sortMode = mode)
+        applyFilters()
+    }
+
+    fun toggleSortReverse() {
+        _state.value = _state.value.copy(sortReversed = !_state.value.sortReversed)
+        applyFilters()
+    }
+
+    private fun applyFilters() {
+        val current = _state.value
+        var items = current.allOpsItems
+        val keyword = current.keyword.trim()
+        if (keyword.isNotEmpty()) {
+            items = items.filter {
+                it.label.contains(keyword, ignoreCase = true) ||
+                    it.description.contains(keyword, ignoreCase = true)
+            }
+        }
+        items = items.filter { it.permInfo.permState.matchesOps2Filter(current.stateFilter) }
+        items = when (current.sortMode) {
+            Ops2SortMode.DEFAULT -> items
+            Ops2SortMode.NAME -> items.sortedBy { it.label.lowercase() }
+            Ops2SortMode.STATE -> items.sortedBy { it.permInfo.permState.ordinal }
+        }
+        if (current.sortReversed) {
+            items = items.reversed()
+        }
+        _state.value = current.copy(opsItems = items)
     }
 }

@@ -51,6 +51,11 @@ data class AppListState(
 
     val selectedAppSetFilterItem: AppSetFilterItem? = null,
     val appFilterItems: List<AppSetFilterItem> = emptyList(),
+    val allAppItems: List<AppItem> = emptyList(),
+    val keyword: String = "",
+    val stateFilter: Ops2StateFilter = Ops2StateFilter.ALL,
+    val sortMode: Ops2SortMode = Ops2SortMode.DEFAULT,
+    val sortReversed: Boolean = false,
 )
 
 @SuppressLint("StaticFieldLeak")
@@ -97,8 +102,9 @@ class AppListViewModel @Inject constructor(@ApplicationContext private val conte
                     )
                     permInfo?.let { AppItem(appInfo, it) }
                 }
-                _state.value = _state.value.copy(appList = appItems, isLoading = false)
+                _state.value = _state.value.copy(allAppItems = appItems, isLoading = false)
             }
+            applyFilters()
         }
     }
 
@@ -110,6 +116,48 @@ class AppListViewModel @Inject constructor(@ApplicationContext private val conte
     fun onFilterItemSelected(appSetFilterItem: AppSetFilterItem) {
         _state.value = _state.value.copy(selectedAppSetFilterItem = appSetFilterItem)
         refresh()
+    }
+
+    fun search(keyword: String) {
+        _state.value = _state.value.copy(keyword = keyword)
+        applyFilters()
+    }
+
+    fun setStateFilter(filter: Ops2StateFilter) {
+        _state.value = _state.value.copy(stateFilter = filter)
+        applyFilters()
+    }
+
+    fun setSortMode(mode: Ops2SortMode) {
+        _state.value = _state.value.copy(sortMode = mode)
+        applyFilters()
+    }
+
+    fun toggleSortReverse() {
+        _state.value = _state.value.copy(sortReversed = !_state.value.sortReversed)
+        applyFilters()
+    }
+
+    private fun applyFilters() {
+        val current = _state.value
+        var items = current.allAppItems
+        val keyword = current.keyword.trim()
+        if (keyword.isNotEmpty()) {
+            items = items.filter {
+                it.appInfo.appLabel.contains(keyword, ignoreCase = true) ||
+                    it.appInfo.pkgName.contains(keyword, ignoreCase = true)
+            }
+        }
+        items = items.filter { it.permInfo.permState.matchesOps2Filter(current.stateFilter) }
+        items = when (current.sortMode) {
+            Ops2SortMode.DEFAULT -> items
+            Ops2SortMode.NAME -> items.sortedBy { it.appInfo.appLabel.lowercase() }
+            Ops2SortMode.STATE -> items.sortedBy { it.permInfo.permState.ordinal }
+        }
+        if (current.sortReversed) {
+            items = items.reversed()
+        }
+        _state.value = current.copy(appList = items)
     }
 
     private suspend fun loadDefaultAppFilterItems() {

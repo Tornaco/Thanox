@@ -8,4 +8,16 @@
     <string name="settings_ui_feature_icon_shape_rounded_square" tools:ignore="MissingTranslation">Rounded square</string>
     <string name="nav_mem_used_percent" tools:ignore="MissingTranslation">Used %s</string>
     <string name="nav_mem_swap_percent" tools:ignore="MissingTranslation">Swap %s</string>
+    <string name="ops2_filter_all" tools:ignore="MissingTranslation">All</string>
+    <string name="ops2_filter_allowed" tools:ignore="MissingTranslation">Allowed</string>
+    <string name="ops2_filter_ask" tools:ignore="MissingTranslation">Ask / Not set</string>
+    <string name="ops2_filter_denied" tools:ignore="MissingTranslation">Denied</string>
+    <string name="ops2_filter_ignored" tools:ignore="MissingTranslation">Ignored</string>
+    <string name="ops2_sort_default" tools:ignore="MissingTranslation">Default</string>
+    <string name="ops2_sort_name" tools:ignore="MissingTranslation">By name</string>
+    <string name="ops2_sort_state" tools:ignore="MissingTranslation">By state</string>
+    <string name="ops2_sort_reverse" tools:ignore="MissingTranslation">Reverse</string>
+    <string name="ops2_search" tools:ignore="MissingTranslation">Search</string>
+    <string name="ops2_result_count" tools:ignore="MissingTranslation">%1$d items</string>
+    <string name="ops2_no_result" tools:ignore="MissingTranslation">No matching results</string>
 </resources>

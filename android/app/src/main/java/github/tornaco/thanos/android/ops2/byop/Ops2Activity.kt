@@ -4,11 +4,13 @@ package github.tornaco.thanos.android.ops2.byop
 
 import android.content.Context
 import android.content.Intent
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -21,6 +23,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -36,6 +40,8 @@ import github.tornaco.android.thanos.module.compose.common.widget.ThanoxCard
 import github.tornaco.android.thanos.module.compose.common.widget.ThanoxMediumAppBarScaffold
 import github.tornaco.android.thanos.module.compose.common.widget.TipBody
 import github.tornaco.android.thanos.module.compose.common.widget.clickableWithRipple
+import github.tornaco.android.thanos.module.compose.common.widget.rememberSearchBarState
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 
 @AndroidEntryPoint
@@ -50,6 +56,20 @@ class Ops2Activity : ComposeThemeActivity() {
 
     @Composable
     override fun Content() {
+        val viewModel = hiltViewModel<OpsViewModel>()
+        val state by viewModel.state.collectAsState()
+        val searchBarState = rememberSearchBarState()
+
+        LaunchedEffect(searchBarState) {
+            snapshotFlow { searchBarState.keyword }
+                .distinctUntilChanged()
+                .collect { viewModel.search(it) }
+        }
+
+        BackHandler(searchBarState.showSearchBar) {
+            searchBarState.closeSearchBar()
+        }
+
         ThanoxMediumAppBarScaffold(
             title = {
                 androidx.compose.material3.Text(
@@ -60,13 +80,11 @@ class Ops2Activity : ComposeThemeActivity() {
             onBackPressed = {
                 finish()
             },
+            searchBarState = searchBarState,
             actions = {
-
+                Ops2SearchAction(searchBarState)
             }
         ) { paddings ->
-            val viewModel = hiltViewModel<OpsViewModel>()
-            val state by viewModel.state.collectAsState()
-
             LaunchedEffect(viewModel) {
                 viewModel.refresh()
             }
@@ -78,11 +96,55 @@ class Ops2Activity : ComposeThemeActivity() {
             ) {
                 stickyHeader {
                     ThanoxCard {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                        ) {
+                            Box(
+                                Modifier.fillMaxWidth(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                TipBody(stringResource(github.tornaco.android.thanos.res.R.string.new_ops_feature_summary))
+                            }
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Ops2SortDropdown(
+                                    sortMode = state.sortMode,
+                                    sortReversed = state.sortReversed,
+                                    includeStateSort = false,
+                                    onChangeMode = { viewModel.setSortMode(it) },
+                                    onToggleReverse = { viewModel.toggleSortReverse() }
+                                )
+                                Spacer(modifier = Modifier.weight(1f))
+                                androidx.compose.material3.Text(
+                                    text = stringResource(
+                                        github.tornaco.android.thanos.res.R.string.ops2_result_count,
+                                        state.opsItems.size
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
+                        }
+                    }
+                }
+
+                if (state.opsItems.isEmpty()) {
+                    item {
                         Box(
-                            Modifier.padding(horizontal = 16.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(32.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            TipBody(stringResource(github.tornaco.android.thanos.res.R.string.new_ops_feature_summary))
+                            androidx.compose.material3.Text(
+                                text = stringResource(github.tornaco.android.thanos.res.R.string.ops2_no_result),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
                         }
                     }
                 }

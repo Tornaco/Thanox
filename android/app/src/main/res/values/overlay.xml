@@ -6,4 +6,6 @@
     <string name="settings_ui_feature_icon_shape" tools:ignore="MissingTranslation">Home icon shape</string>
     <string name="settings_ui_feature_icon_shape_circle" tools:ignore="MissingTranslation">Circle</string>
     <string name="settings_ui_feature_icon_shape_rounded_square" tools:ignore="MissingTranslation">Rounded square</string>
+    <string name="nav_mem_used_percent" tools:ignore="MissingTranslation">Used %s</string>
+    <string name="nav_mem_swap_percent" tools:ignore="MissingTranslation">Swap %s</string>
 </resources>

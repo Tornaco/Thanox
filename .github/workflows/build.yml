@@ -1,0 +1,143 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      build_row:
+        description: 'Also build the ROW flavor'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GRADLE_OPTS: '-Dorg.gradle.jvmargs=-Xmx6144m -Dfile.encoding=UTF-8'
+
+jobs:
+  build:
+    name: Build release APKs and Magisk module
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout Thanox
+        uses: actions/checkout@v4
+        with:
+          # androidGitVersion derives versionName from git tags.
+          fetch-depth: 0
+          # Private submodule is initialized explicitly below with injected credentials.
+          submodules: false
+
+      # .gitmodules points to git@github.com:Tornaco/Thanox-Internal.git, which is a
+      # private repository. Map that SSH URL to HTTPS with a read-only token so
+      # `git submodule update` works non-interactively on the runner.
+      # Use a fine-grained PAT with Contents: read on Tornaco/Thanox-Internal only.
+      - name: Configure private submodule credentials
+        env:
+          INTERNAL_TOKEN: ${{ secrets.INTERNAL_REPO_TOKEN || secrets.GH_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${INTERNAL_TOKEN:-}" ]; then
+            echo "::error::Missing INTERNAL_REPO_TOKEN secret (fine-grained PAT: Contents read on Tornaco/Thanox-Internal)"
+            exit 1
+          fi
+          git config --global \
+            url."https://x-access-token:${INTERNAL_TOKEN}@github.com/Tornaco/Thanox-Internal.git".insteadOf \
+            "git@github.com:Tornaco/Thanox-Internal.git"
+
+      - name: Init internal submodule
+        run: |
+          git submodule sync --recursive
+          git submodule update --init --recursive --jobs 8
+          test -d android/internal/Thanox-Internal/android_framework/services
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            android/gradle/wrapper/gradle-wrapper.properties
+            android/gradle/libs.versions.toml
+            android/**/*.gradle*
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK components
+        run: |
+          yes | sdkmanager --licenses > /dev/null
+          sdkmanager \
+            "platform-tools" \
+            "platforms;android-37" \
+            "build-tools;30.0.3" \
+            "ndk;29.0.14206865" \
+            "cmake;3.31.1"
+
+      - name: Decrypt signing keystore
+        env:
+          KEY_STORE_K: ${{ secrets.KEY_STORE_K || secrets.K }}
+          KEYSTORE_IV: ${{ secrets.KEYSTORE_IV || secrets.IV }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS || secrets.ALIAS_PASS }}
+          KEYSTORE_ALIAS_NAME: ${{ secrets.KEYSTORE_ALIAS_NAME || secrets.ALIAS_NAME }}
+        run: |
+          set -euo pipefail
+          : "${KEY_STORE_K:?Set KEY_STORE_K secret}"
+          : "${KEYSTORE_IV:?Set KEYSTORE_IV secret}"
+          : "${KEYSTORE_PASS:?Set KEYSTORE_PASS secret}"
+          : "${KEYSTORE_ALIAS_NAME:?Set KEYSTORE_ALIAS_NAME secret}"
+          openssl enc -aes-256-cbc -d -K "$KEY_STORE_K" -iv "$KEYSTORE_IV" \
+            -in android/environment/keys/android-key-enc \
+            -out android/environment/keys/android.jks
+          keytool -list -keystore android/environment/keys/android.jks \
+            -storepass "$KEYSTORE_PASS" -alias "$KEYSTORE_ALIAS_NAME" > /dev/null
+
+      # buildSrc infers the applicationId from the flavor name appearing in Gradle's
+      # task requests, so PRC and ROW must be built in separate invocations.
+      - name: Build PRC release and Magisk module
+        working-directory: android
+        env:
+          KEY_ALIAS: ${{ secrets.KEYSTORE_ALIAS_NAME || secrets.ALIAS_NAME }}
+          KEY_PASS: ${{ secrets.KEYSTORE_PASS || secrets.ALIAS_PASS }}
+        run: |
+          ./gradlew :android_framework:patch-magisk:module:zipRelease app:assemblePrcRelease \
+            -PkeyAlias="$KEY_ALIAS" -PkeyPassword="$KEY_PASS" \
+            --no-daemon --stacktrace
+
+      - name: Build ROW release
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_row }}
+        working-directory: android
+        env:
+          KEY_ALIAS: ${{ secrets.KEYSTORE_ALIAS_NAME || secrets.ALIAS_NAME }}
+          KEY_PASS: ${{ secrets.KEYSTORE_PASS || secrets.ALIAS_PASS }}
+        run: |
+          ./gradlew app:assembleRowRelease \
+            -PkeyAlias="$KEY_ALIAS" -PkeyPassword="$KEY_PASS" \
+            --no-daemon --stacktrace
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: thanox-apks-${{ github.run_number }}
+          path: |
+            android/out/app/outputs/apk/prc/release/thanox_*.apk
+            android/out/app/outputs/apk/row/release/thanox_*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Magisk module
+        uses: actions/upload-artifact@v4
+        with:
+          name: zygisk-thanox-${{ github.run_number }}
+          path: android/out/zygisk-thanox-*.zip
+          if-no-files-found: error
+          retention-days: 14

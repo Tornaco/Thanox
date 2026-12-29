@@ -181,7 +181,7 @@
         <item>"Monitorizar serviços de localização de alto consumo"</item>
         <item>"Obter estatísticas de utilização"</item>
         <item>"Ativar/silenciar microfone"</item>
-        <item>"Mostrar saudação"</item>
+        <item>"Mostrar toast"</item>
         <item>"Projetar multimédia"</item>
         <item>"Ativar VPN"</item>
         <item>"Definir fundo de ecrã"</item>
@@ -237,6 +237,27 @@
         <item>Revogar permissões automaticamente se não usadas</item>
         <item>Revogação automática gerida pelo instalador</item>
         <item>Sem armazenamento isolado</item>
+        <item>Usar o microfone durante chamadas telefónicas</item>
+        <item>Usar a câmara durante chamadas telefónicas</item>
+        <item>Ouvir palavras de ativação por voz em segundo plano</item>
+        <item>Controlar ou terminar chamadas telefónicas em curso</item>
+        <item>Criar, ver ou eliminar credenciais de início de sessão</item>
+        <item>Autenticar com o cartão SIM e o identificador do dispositivo</item>
+        <item>Gravar o áudio reproduzido por outras aplicações</item>
+        <item>Agendar alarmes para uma hora exata</item>
+        <item>Usar fontes de localização de alta precisão</item>
+        <item>Usar fontes de localização de baixo consumo</item>
+        <item>Modificar ou eliminar fotos, vídeos e áudio</item>
+        <item>Ligar a dispositivos Bluetooth emparelhados</item>
+        <item>Medir distância e direção com banda ultralarga</item>
+        <item>Ler dados de reconhecimento de atividade do sistema</item>
+        <item>Transmitir sinais Bluetooth a dispositivos próximos</item>
+        <item>Gravar o outro lado das chamadas telefónicas</item>
+        <item>Descobrir e ligar a dispositivos Wi-Fi próximos</item>
+        <item>Criar uma ligação ao serviço VPN do sistema</item>
+        <item>Configurar a VPN do sistema em nome do utilizador</item>
+        <item>Ler definições protegidas pelo sistema</item>
+        <item>Ouvir o áudio ambiente para acionar ações</item>
     </string-array>
 
     <string-array name="module_ops2_app_ops_labels">
@@ -285,7 +306,7 @@
         <item>"Informações de localização"</item>
         <item>"Obter estatísticas de utilização"</item>
         <item>"Ativar/silenciar microfone"</item>
-        <item>"Mostrar saudação"</item>
+        <item>"Mostrar toast"</item>
         <item>"Projetar multimédia"</item>
         <item>"Ativar VPN"</item>
         <item>"Definir fundo de ecrã"</item>
@@ -340,6 +361,27 @@
         <item>Revogar permissões automaticamente se não usadas</item>
         <item>Revogação automática gerida pelo instalador</item>
         <item>Sem armazenamento isolado</item>
+        <item>Microfone em chamada</item>
+        <item>Câmara em chamada</item>
+        <item>Palavra de ativação por voz</item>
+        <item>Gerir chamadas em curso</item>
+        <item>Gerir credenciais</item>
+        <item>Autenticação do SIM</item>
+        <item>Gravar saída de áudio</item>
+        <item>Alarmes exatos</item>
+        <item>Fonte de localização precisa</item>
+        <item>Fonte de localização aproximada</item>
+        <item>Gerir multimédia</item>
+        <item>Ligar dispositivos Bluetooth</item>
+        <item>Medição de distância por UWB</item>
+        <item>Fonte de reconhecimento de atividade</item>
+        <item>Anúncio Bluetooth</item>
+        <item>Gravar áudio de chamadas recebidas</item>
+        <item>Dispositivos Wi-Fi próximos</item>
+        <item>Estabelecer serviço VPN</item>
+        <item>Gerir configuração de VPN</item>
+        <item>Aceder a definições restritas</item>
+        <item>Áudio de ativação ambiente</item>
     </string-array>
 
     <string name="module_ops2_ops_list_title">Todas as permissões</string>
@@ -1615,5 +1657,48 @@ Se já é um utilizador pagante do Thanox ou do Thanox Pro, não precisa de subs
     <string name="feature_summary_update_blocker">Impede que as aplicações sejam atualizadas</string>
     <string name="feature_title_update_blocker_enabled">Bloqueio de atualização ativado</string>
     <string name="feature_title_update_blocker_disabled">Bloqueio de atualização desativado</string>
-
+    <string name="running_apps_count">%1$d aplicações em execução</string>
+    <string name="one_key_clear">Limpar</string>
+    <string name="view_processes">Ver processos</string>
+    <string name="nav_mem_used_percent">Usado %s</string>
+    <string name="nav_mem_swap_percent">Swap %s</string>
+    <string name="nav_tab_home">Início</string>
+    <string name="nav_tab_settings">Definições</string>
+    <string name="settings_ui_feature_icon_shape">Forma dos ícones do início</string>
+    <string name="settings_ui_feature_icon_shape_circle">Círculo</string>
+    <string name="settings_ui_feature_icon_shape_rounded_square">Quadrado arredondado</string>
+    <string name="ops2_filter_all">Todos</string>
+    <string name="ops2_filter_allowed">Permitidos</string>
+    <string name="ops2_filter_ask">Perguntar / Não definido</string>
+    <string name="ops2_filter_denied">Negados</string>
+    <string name="ops2_filter_ignored">Ignorados</string>
+    <string name="ops2_sort_default">Predefinição</string>
+    <string name="ops2_sort_name">Por nome</string>
+    <string name="ops2_sort_state">Por estado</string>
+    <string name="ops2_sort_reverse">Inverter</string>
+    <string name="ops2_search">Pesquisar</string>
+    <string name="ops2_result_count">%1$d itens</string>
+    <string name="ops2_no_result">Nenhum resultado correspondente</string>
+    <string name="audio_history_title">Histórico de sons</string>
+    <string name="audio_history_search">Pesquisar no histórico de sons</string>
+    <string name="audio_history_enable">Registar histórico de sons</string>
+    <string name="audio_history_clear">Limpar histórico</string>
+    <string name="audio_history_clear_confirm">Limpar todos os registos do histórico de sons?</string>
+    <string name="audio_history_count">%1$d registos</string>
+    <string name="audio_history_empty">Ainda não há histórico de sons</string>
+    <string name="audio_history_all_apps">Todas as aplicações</string>
+    <string name="audio_history_ongoing">A reproduzir agora</string>
+    <string name="audio_history_duration">Durou %1$s</string>
+    <string name="audio_history_usage_all">Todos os tipos</string>
+    <string name="audio_history_usage_media">Multimédia</string>
+    <string name="audio_history_usage_game">Jogo</string>
+    <string name="audio_history_usage_notification">Notificação</string>
+    <string name="audio_history_usage_ringtone">Toque</string>
+    <string name="audio_history_usage_alarm">Alarme</string>
+    <string name="audio_history_usage_communication">Chamada</string>
+    <string name="audio_history_usage_navigation">Navegação</string>
+    <string name="audio_history_usage_system">Sistema</string>
+    <string name="audio_history_usage_other">Outro</string>
+    <string name="audio_history_load_more">Carregar mais</string>
+    <string name="audio_history_loading">A carregar…</string>
 </resources>

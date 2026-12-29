@@ -37,25 +37,58 @@ object ActivityRecordUtils {
     }
 
     fun getUid(activityRecord: Any?): Int {
-        return if (activityRecord == null) {
-            -1
-        } else try {
+        if (activityRecord == null) return -1
+
+        // Prefer getUid() for AOSP and OneUI 8 and below, where ActivityRecord exposes it.
+        val byMethod = kotlin.runCatching {
             XposedHelpers.callMethod(activityRecord, "getUid") as Int
-        } catch (e: Throwable) {
-            XLog.e(e, "ActivityRecordUtils#getUid error")
-            -1
-        }
+        }.getOrNull()
+        if (byMethod != null) return byMethod
+
+        // Android 17 / OneUI 9 removed getUid(); ActivityRecord exposes a public uid field instead.
+        val byField = kotlin.runCatching {
+            XposedHelpersExt.getIntFieldWithPotentialNames(activityRecord, "uid", "mUid")
+        }.getOrNull()
+        if (byField != null) return byField
+
+        // Last resort: mirror what getUid() did internally -> info.applicationInfo.uid / info.uid.
+        val byInfo = kotlin.runCatching {
+            val info = XposedHelpers.getObjectField(activityRecord, "info")
+            kotlin.runCatching {
+                val appInfo = XposedHelpers.getObjectField(info, "applicationInfo")
+                XposedHelpersExt.getIntFieldWithPotentialNames(appInfo, "uid")
+            }.getOrNull() ?: XposedHelpersExt.getIntFieldWithPotentialNames(info, "uid")
+        }.getOrNull()
+        if (byInfo != null) return byInfo
+
+        XLog.e("ActivityRecordUtils#getUid error: no accessor worked for ${activityRecord.javaClass.name}")
+        return -1
     }
 
     fun getDisplayId(activityRecord: Any?): Int {
-        return if (activityRecord == null) {
-            Display.INVALID_DISPLAY
-        } else try {
+        if (activityRecord == null) return Display.INVALID_DISPLAY
+
+        // Prefer getDisplayId() for AOSP and OneUI 8 and below.
+        val byMethod = kotlin.runCatching {
             XposedHelpers.callMethod(activityRecord, "getDisplayId") as Int
-        } catch (e: Throwable) {
-            XLog.e(e, "ActivityRecordUtils#getDisplayId error")
-            Display.INVALID_DISPLAY
-        }
+        }.getOrNull()
+        if (byMethod != null) return byMethod
+
+        // Android 17 / OneUI 9 may remove getDisplayId(); fall back to public/private fields.
+        val byField = kotlin.runCatching {
+            XposedHelpersExt.getIntFieldWithPotentialNames(activityRecord, "displayId", "mDisplayId")
+        }.getOrNull()
+        if (byField != null) return byField
+
+        // Last resort: the owning Task usually carries the same display id.
+        val byTask = kotlin.runCatching {
+            val task = getTaskRecord(activityRecord)
+            XposedHelpersExt.getIntFieldWithPotentialNames(task, "mDisplayId", "displayId")
+        }.getOrNull()
+        if (byTask != null) return byTask
+
+        XLog.e("ActivityRecordUtils#getDisplayId error: no accessor worked for ${activityRecord.javaClass.name}")
+        return Display.INVALID_DISPLAY
     }
 
 

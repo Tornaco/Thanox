@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.IBinder
 import com.elvishew.xlog.XLog
+import github.tornaco.android.thanos.core.util.ActivityRecordUtils
 import util.XposedHelpers
 import util.XposedHelpersExt
 
@@ -52,14 +53,5 @@ object XActivityRecord {
     }
 
     @JvmStatic
-    fun getUid(activityRecord: Any?): Int {
-        return if (activityRecord == null) {
-            -1
-        } else try {
-            XposedHelpers.callMethod(activityRecord, "getUid") as Int
-        } catch (e: Throwable) {
-            XLog.e("ActivityRecordUtils#getUid error", e)
-            -1
-        }
-    }
+    fun getUid(activityRecord: Any?): Int = ActivityRecordUtils.getUid(activityRecord)
 }
